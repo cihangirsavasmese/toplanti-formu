@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Yapay Zekâ Turnuvası Çekim Rehberi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: üstte sekmeler, her sekmede beyaza yakın kartlar; zemin kırık beyaz-gri arası. Tek tema (açık). */
+:root{
+  --red:#c3262b; --red-soft:#f8e9e9; --bg:#f1f2f4; --card:#fbfbfc; --ink:#262b33; --muted:#5f6873; --line:#e1e4e8;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:1.6rem 1rem}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(21px,4.4vw,27px);line-height:1.25;margin:.25rem 0 .7rem;font-weight:700;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.facts b{font-weight:600}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a:hover,nav a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+nav a[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
+main{padding-block:1.2rem 2.5rem}
+.panel > h2{font-size:22px;margin:0 0 .2rem;font-weight:700}
+.panel > .sub{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.card h3{font-size:15px;margin:0 0 .4rem;font-weight:700;color:var(--red)}
+.card.warn{background:var(--red-soft);border-color:#ecc9c9}
+.card p{margin:.3rem 0}
+.card ul,.card ol{margin:.2rem 0;padding-left:1.2rem}
+.card li{padding:2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px}
+.grid>.card{margin-bottom:0;min-width:0}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.check{list-style:none;padding:0;margin:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.check input{width:18px;height:18px;margin:4px 0 0;accent-color:var(--red);flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.blank{display:inline-block;min-width:8ch;border-bottom:1px dashed var(--muted)}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.bar div{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+button,.step a{font:600 14px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button:hover,button:focus-visible,.step a:hover,.step a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+.step{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.step a.next{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
+input[type=text]{font:16px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;flex:1;min-width:0}
+input[type=text]:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.nrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.nstat{font-size:14px;color:var(--muted)}
+.nlist{list-style:none;padding:0;margin:4px 0}
+.nlist li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.nsync{font-size:13px;color:var(--muted);margin:6px 0 0}
+.nlist b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card a{color:var(--red);font-weight:600}
+footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">YEĞİTEK · Çekim ekibi</div>
+  <h1>Okuldan Öğrendim Yapay Zekâ Turnuvası Bilgilendirme Toplantısı – Çekim Rehberi</h1>
+  <div class="facts">
+    <span><b>Çekim:</b> 30 Kasım Pazartesi, Kocaeli İl MEM</span>
+    <span><b>Onay:</b> 1 Aralık Salı</span>
+    <span><b>Yayın:</b> 2 Aralık Çarşamba, 10.30 ya da 12.00</span>
+  </div>
+</header>
+
+<nav aria-label="Bölümler"><div class="wrap" id="tabs">
+  <a href="#kisaca">Kısaca</a><a href="#takvim">Takvim</a><a href="#ekip">Ekip</a><a href="#ekipman">Ekipman</a><a href="#kurulum">Kurulum</a><a href="#cekim">Çekim</a><a href="#notlar">Notlar</a><a href="#sonra">Çekimden sonra</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="panel" id="p-kisaca">
+  <h2>Kısaca</h2>
+  <p class="sub">Çekimi ilk kez duyanlar için.</p>
+  <div class="card">
+    <p>TEGM'e bağlı yaklaşık 20 bin öğretmene, Okuldan Öğrendim Yapay Zekâ Turnuvası'nı anlatan bir bilgilendirme toplantısı yapılacak. Toplantıyı bir akademisyen sunacak; biz de bunu videoya çekip EBA YouTube kanalında yayınlayacağız.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Ne çekiyoruz?</h3><p>Akademisyen masada oturup bilgisayardan slayt, PDF ve web sayfaları göstererek yaklaşık 60 dakika anlatacak.</p></div>
+    <div class="card"><h3>Nasıl çekiyoruz?</h3><p>Bir kamera akademisyeni, bir kablo da bilgisayarın ekranını alıyor. İkisi YoloBox adlı cihazda birleşiyor; izleyici hem sunumu hem akademisyeni görüyor.</p></div>
+    <div class="card"><h3>Canlı mı?</h3><p>Hayır. Canlı yayın gibi baştan sona tek seferde çekiyoruz ama yayın iki gün sonra. Takılma olursa kurguda düzeltilir.</p></div>
+    <div class="card"><h3>İzleyici var mı?</h3><p>Hayır. Salonda sadece akademisyen ve çekim ekibi olacak, soru-cevap yapılmayacak.</p></div>
+  </div>
+  <div class="card warn"><h3>Salonda olacaksanız</h3><p>Çekim sırasında sessiz kalın, telefonunuzu sessize alın, akademisyenin karşısında durmayın ve salona girip çıkmayın.</p></div>
+</section>
+
+<section class="panel" id="p-takvim" hidden>
+  <h2>Takvim</h2>
+  <p class="sub">Çekim saati akademisyenin yanıtına göre kesinleşecek.</p>
+  <div class="card"><h3>Hazırlık</h3><div class="tbl"><table>
+    <tr><td>Cuma</td><td>Form yanıtları ve akademisyenin dosyaları gelir, çekim saati kesinleşir. Salon görselleri incelenir.</td></tr>
+    <tr><td>Cuma</td><td>Dosyalar Mac'te açılıp kontrol edilir. YoloBox sahneleri hazırlanır.</td></tr>
+    <tr><td>Cuma</td><td>Bataryalar şarj edilir, kartlar formatlanır, çantalar hazırlanır.</td></tr>
+  </table></div></div>
+  <div class="card"><h3>Çekim günü, Pazartesi</h3><div class="tbl"><table>
+    <tr><td>2 saat önce</td><td>Salona varış ve kurulum.</td></tr>
+    <tr><td>30 dakika önce</td><td>Ekipten biriyle 5 dakikalık deneme kaydı, izleme.</td></tr>
+    <tr><td>15 dakika önce</td><td>Akademisyen gelir, mikrofon takılır, ses seviyesi alınır.</td></tr>
+    <tr><td>Çekim</td><td>Tek seferde, 60–75 dakika.</td></tr>
+    <tr><td>Akşam</td><td>Kurgu. Mümkünse onay kopyası aynı akşam TEGM'e gider.</td></tr>
+  </table></div></div>
+  <div class="card"><h3>Onay ve yayın</h3><div class="tbl"><table>
+    <tr><td>Salı 12.00</td><td>Onay kopyası en geç bu saatte TEGM'de.</td></tr>
+    <tr><td>Salı 17.00</td><td>Onay gelir, video yüklenir, İlk Gösterim planlanır.</td></tr>
+    <tr><td>Çarşamba</td><td>Yayından 30 dakika önce sayfa kontrol edilir. Yayın 10.30 ya da 12.00.</td></tr>
+  </table></div></div>
+</section>
+
+<section class="panel" id="p-ekip" hidden>
+  <h2>Ekip</h2>
+  <p class="sub">Akademisyen bilgisayarı kendisi kullanacak; ekip üç kişi.</p>
+  <div class="card"><div class="tbl"><table>
+    <tr><th>Görev</th><th>Kişi</th><th>Sorumluluk</th></tr>
+    <tr><td>Yönetmen</td><td><span class="blank">&nbsp;</span></td><td>YoloBox geçişleri, kayıt, akademisyenle iletişim, çekim notu</td></tr>
+    <tr><td>Kamera ve ışık</td><td><span class="blank">&nbsp;</span></td><td>Kadraj, odak, pozlama, ışık</td></tr>
+    <tr><td>Ses</td><td><span class="blank">&nbsp;</span></td><td>Mikrofonlar, kulaklıkla dinleme, Mac ekran kaydı, ses notu</td></tr>
+  </table></div></div>
+  <div class="card warn"><h3>Görüş alanı</h3><p>Çekim boyunca kimse akademisyenin karşısında durmasın. Ekip ve YoloBox masası yanında ya da arkasında kalsın.</p></div>
+</section>
+
+<section class="panel" id="p-ekipman" hidden>
+  <h2>Ekipman</h2>
+  <p class="sub">Çanta hazırlarken ve toplarken işaretleyin. İşaretler sadece bu cihazda saklanır.</p>
+  <div class="bar"><span id="pc">0 / 0</span><div><i id="pb"></i></div><button id="reset" type="button">Sıfırla</button></div>
+  <div class="grid">
+    <div class="card"><h3>Kamera</h3><ul class="check">
+      <li><label><input type="checkbox" id="k1"><span>Canon XF605</span></label></li>
+      <li><label><input type="checkbox" id="k2"><span>2 SD kart, boş</span></label></li>
+      <li><label><input type="checkbox" id="k3"><span>3 dolu batarya ve şarj cihazı</span></label></li>
+      <li><label><input type="checkbox" id="k4"><span>Kamera AC adaptörü</span></label></li>
+      <li><label><input type="checkbox" id="k5"><span>Tripod ve hızlı bağlantı plakası</span></label></li>
+    </ul></div>
+    <div class="card"><h3>Ses</h3><ul class="check">
+      <li><label><input type="checkbox" id="s1"><span>Rode kablosuz yaka seti, şarjlı</span></label></li>
+      <li><label><input type="checkbox" id="s2"><span>Rode alıcı için 3,5 mm stereo kablo</span></label></li>
+      <li><label><input type="checkbox" id="s3"><span>Masa tipi shotgun ve standı</span></label></li>
+      <li><label><input type="checkbox" id="s4"><span>XLR kablo</span></label></li>
+      <li><label><input type="checkbox" id="s5"><span>Kulaklık</span></label></li>
+    </ul></div>
+    <div class="card"><h3>Mac ve YoloBox</h3><ul class="check">
+      <li><label><input type="checkbox" id="m1"><span>Sunum Mac'i ve şarj adaptörü</span></label></li>
+      <li><label><input type="checkbox" id="m2"><span>2 USB-C → HDMI adaptör</span></label></li>
+      <li><label><input type="checkbox" id="m3"><span>2 uzun HDMI kablo (en az 5 m)</span></label></li>
+      <li><label><input type="checkbox" id="m4"><span>YoloBox ve güç adaptörü (bataryası yok)</span></label></li>
+      <li><label><input type="checkbox" id="m5"><span>YoloBox için boş, büyük SD kart</span></label></li>
+      <li><label><input type="checkbox" id="m6"><span>Yedek laptop, dosyalar yüklü</span></label></li>
+      <li><label><input type="checkbox" id="m7"><span>Ethernet kablosu</span></label></li>
+    </ul></div>
+    <div class="card"><h3>Işık ve diğer</h3><ul class="check">
+      <li><label><input type="checkbox" id="i1"><span>2 LED panel ve standları</span></label></li>
+      <li><label><input type="checkbox" id="i2"><span>Zhiyun 60 W, küçük şemsiye, stand</span></label></li>
+      <li><label><input type="checkbox" id="d1"><span>3 uzatma kablosu, 2 çoklu priz</span></label></li>
+      <li><label><input type="checkbox" id="d2"><span>Harici SSD</span></label></li>
+      <li><label><input type="checkbox" id="d3"><span>Gaffer bant, kablo bağı</span></label></li>
+      <li><label><input type="checkbox" id="d4"><span>Basılı not şablonu (Notlar sekmesinden) ve 2 kalem</span></label></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="panel" id="p-kurulum" hidden>
+  <h2>Kurulum</h2>
+  <p class="sub">Kamera ve Mac YoloBox'a girer. YoloBox hem birleşik görüntüyü hem her kaynağı ayrı ayrı kaydeder.</p>
+  <div class="card warn"><h3>İki şart</h3><p>YoloBox'ta "her kaynağı ayrı kaydet" ayarı açık olacak ve kamera kayıtta olacak. İkisi de doğrulanmadan çekime başlanmaz.</p></div>
+  <div class="card"><h3>Akademisyenin bakışı</h3><ul>
+    <li>Kamera Mac'in hemen arkasında, göz hizasında. Akademisyen ekrana baktığında izleyiciye bakıyor gibi görünür.</li>
+    <li>Kadraj göğüs üstü.</li>
+    <li>Ona söylenecek: "Ekrana ya da kameraya bakarak konuşun, bizi yok sayın. Takılırsanız cümlenin başından devam edin."</li>
+  </ul></div>
+  <div class="grid">
+    <div class="card"><h3>Kamera</h3><ul>
+      <li>1920×1080, 25p, iki karta aynı anda kayıt</li>
+      <li>Enstantane 1/50, kazanç düşük</li>
+      <li>Beyaz ayarı manuel, yaklaşık 5600K</li>
+      <li>HDMI çıkışında menü ve yazı kapalı</li>
+    </ul></div>
+    <div class="card"><h3>Ses</h3><ul>
+      <li>Rode alıcı kameranın MIC girişine, stereo: bir kanal yaka, diğeri güvenlik kanalı</li>
+      <li>Shotgun masada, kadraj dışında, XLR ile ayrı kanala</li>
+      <li>Tepeler −12 dB civarında</li>
+      <li>HDMI'dan YoloBox'a Rode kanalının gittiğini kontrol edin</li>
+    </ul></div>
+    <div class="card"><h3>Mac</h3><ul>
+      <li>Ekran yansıtma, 1920×1080</li>
+      <li>Rahatsız Etmeyin açık, uyku kapalı, şarj takılı</li>
+      <li>Masaüstü temiz, sayfalar sekmede açık</li>
+      <li>QuickTime ekran kaydı (⇧⌘5), çekimden hemen önce başlar</li>
+    </ul></div>
+    <div class="card"><h3>YoloBox</h3><ul>
+      <li>HDMI 1 kamera, HDMI 2 Mac</li>
+      <li>Üç sahne: sunum + köşede akademisyen, tam ekran akademisyen, tam ekran sunum</li>
+      <li>Başta ad ve unvan yazısı, köşede logo</li>
+      <li>SD karta 1080p25, her kaynak ayrı kaydedilecek şekilde</li>
+      <li>Deneme kaydından sonra kartta ayrı kaynak dosyalarını kontrol edin</li>
+      <li>İnternet varsa yedek olarak liste dışı yayın</li>
+    </ul></div>
+  </div>
+  <div class="card"><h3>Işık ve salon</h3><ul>
+    <li>Pencereler karartılır, renk karıştıran tavan ışıkları kapatılır.</li>
+    <li>Ana ışık 45° önde, dolgu karşı tarafta daha düşük güçte.</li>
+    <li>Zhiyun arkada ve yukarıda, düşük güçte. Objektife vurmasın, şemsiye kadraja girmesin.</li>
+    <li>Klima ve anons kapalı, telefonlar sessizde. Kapıda İl MEM'den görevli ya da engel.</li>
+  </ul></div>
+</section>
+
+<section class="panel" id="p-cekim" hidden>
+  <h2>Çekim</h2>
+  <p class="sub">Baştan sona tek seferde. Akademisyen dosyaları kendisi açar, yönetmen sahne değiştirir.</p>
+  <div class="card"><h3>Başlarken</h3><ol>
+    <li>Kayıtlar başlar: kamera, YoloBox (birleşik ve ayrı kaynaklar), QuickTime, varsa liste dışı yayın.</li>
+    <li>Yönetmen kameranın ve YoloBox'ın kayıt göstergelerini gözüyle doğrular.</li>
+    <li>Kameranın önünde bir kez el çırpılır.</li>
+    <li>5 saniye sessizlik, sonra yönetmen "buyurun" der.</li>
+  </ol></div>
+  <div class="card"><h3>Hangi durumda hangi sahne</h3><div class="tbl"><table>
+    <tr><td>Açılış ve kapanış</td><td>Tam ekran akademisyen</td></tr>
+    <tr><td>Slayt anlatımı</td><td>Sunum + köşede akademisyen</td></tr>
+    <tr><td>PDF ya da web sayfasında detay</td><td>Tam ekran sunum</td></tr>
+    <tr><td>Dosya ararken, pencere değiştirirken</td><td>Tam ekran akademisyen</td></tr>
+  </table></div></div>
+  <div class="card warn"><h3>Takılırsa</h3><p>Kaydı durdurmayın; cümlenin başından devam etsin. Büyük bir sorunda kısa ara verin, kayıtlar açık kalsın, son paragraftan devam edin.</p></div>
+  <div class="card"><h3>Not almak zorunlu</h3><p>Yönetmen ve ses sorumlusu çekim boyunca kendi notunu tutar. Ne yazılacağı <a href="#notlar">Notlar</a> sekmesinde.</p></div>
+</section>
+
+<section class="panel" id="p-notlar" hidden>
+  <h2>Notlar</h2>
+  <p class="sub">Yönetmen ve ses sorumlusu ayrı ayrı not tutar. Kurguyu bu notlar hızlandırır; "sonra hatırlarım" demeyin.</p>
+  <div class="card warn"><h3>Ortak kural</h3><ul>
+    <li>Her nota süreyi yazın. Süre, kayıt başladığı andan itibaren geçen dakika ve saniyedir.</li>
+    <li>O an yazın, cümle kurmayın: "12:40 takıldı, baştan aldı" yeterli.</li>
+    <li>Çekim bitince iki not birlikte okunur ve kurguyu yapacak kişiye teslim edilir.</li>
+  </ul></div>
+  <div class="grid">
+    <div class="card"><h3>Yönetmen neyi not eder?</h3><ul>
+      <li>Akademisyenin takıldığı ve cümleyi yeniden aldığı yerler</li>
+      <li>Yanlış ya da geç yapılan sahne geçişleri</li>
+      <li>Ekranda görünmemesi gerekenler: bildirim, yanlış pencere, şifre, kişisel bilgi</li>
+      <li>Ara verilen ve yeniden başlanan anlar</li>
+      <li>Kesilmesi ya da yeniden çekilmesi gereken bölümler</li>
+      <li>Tanıtım ya da küçük resim için iyi bir an</li>
+    </ul></div>
+    <div class="card"><h3>Ses sorumlusu neyi not eder?</h3><ul>
+      <li>Başlamadan: hangi mikrofon hangi kanalda, seviyeler</li>
+      <li>Sesin patladığı ya da çok düştüğü yerler</li>
+      <li>Kıyafet hışırtısı, mikrofona çarpma, mikrofonun kayması</li>
+      <li>Kablosuz bağlantıda kopma ya da cızırtı</li>
+      <li>Dış sesler: kapı, koridor, anons, telefon, klima</li>
+      <li>O bölümde hangi kayıt temiz: yaka, güvenlik kanalı ya da masa mikrofonu</li>
+    </ul></div>
+  </div>
+  <div class="card"><h3>Telefondan not tutmak isterseniz</h3>
+    <p>Kayıt başlarken "Kayıt başladı"ya basın; sonraki her not geçen süreyle birlikte kaydedilir. Notlar hem bu cihazda hem rehberin ortak kayıt yerinde saklanır; başka bir cihazdan açan da aynı notları görür. Her kutunun altında kaydın durumu yazar.</p>
+  </div>
+  <div class="grid">
+    <div class="card notes" data-role="yonetmen"><h3>Yönetmen notları</h3>
+      <div class="nrow"><button type="button" class="nstart">Kayıt başladı</button><span class="nstat"></span></div>
+      <div class="nrow"><input type="text" class="ninput" id="n-yonetmen" placeholder="Ne oldu?" aria-label="Yönetmen notu"><button type="button" class="nadd">Ekle</button></div>
+      <ol class="nlist"></ol>
+      <p class="nsync" role="status">Kayıt yeri aranıyor…</p>
+      <div class="nrow"><button type="button" class="ncopy">Notları kopyala</button><button type="button" class="nundo">Son notu sil</button></div>
+    </div>
+    <div class="card notes" data-role="ses"><h3>Ses notları</h3>
+      <div class="nrow"><button type="button" class="nstart">Kayıt başladı</button><span class="nstat"></span></div>
+      <div class="nrow"><input type="text" class="ninput" id="n-ses" placeholder="Ne oldu?" aria-label="Ses notu"><button type="button" class="nadd">Ekle</button></div>
+      <ol class="nlist"></ol>
+      <p class="nsync" role="status">Kayıt yeri aranıyor…</p>
+      <div class="nrow"><button type="button" class="ncopy">Notları kopyala</button><button type="button" class="nundo">Son notu sil</button></div>
+    </div>
+  </div>
+  <div class="card"><h3>Kâğıt için şablon</h3>
+    <p>Çıktısı alınacak iki sayfalık Word dosyası: bir sayfa yönetmen, bir sayfa ses sorumlusu için. Her sayfada neyin not edileceği ve süre, ne oldu, kurguda ne yapılacak sütunlu boş bir tablo var.</p>
+    <div class="nrow"><button type="button" id="dl">Word şablonunu indir</button><span class="step" style="margin:0"><a id="dla" href="Cekim-Notu-Sablonu.docx" download hidden>Word şablonunu indir</a></span><span class="nstat" id="dlstat"></span></div>
+  </div>
+</section>
+
+<section class="panel" id="p-sonra" hidden>
+  <h2>Çekimden sonra</h2>
+  <p class="sub">Salondan çıkmadan yedek, sonra kurgu ve yayın.</p>
+  <div class="card"><h3>Salonda</h3><ul>
+    <li>30 saniye oda sesi kaydedin.</li>
+    <li>Tüm kayıtları SSD'ye kopyalayın: YoloBox kartı (birleşik kayıt ve ayrı kaynak dosyaları), kamera kartları, QuickTime dosyası.</li>
+    <li>Kartları Çarşamba yayını bitene kadar formatlamayın.</li>
+    <li>Yönetmen ve ses notlarını birlikte okuyun, fotoğrafını çekip kurguyu yapacak kişiye iletin.</li>
+  </ul></div>
+  <div class="card"><h3>Kurgu</h3><ul>
+    <li>Ana malzeme YoloBox'ın birleşik kaydı. Baş ve son kesilir, takılmalar yönetmen notuna göre ayıklanır.</li>
+    <li>Ses sorunlu yerlerde ses notundaki temiz kanal kullanılır.</li>
+    <li>Bir geçiş hatalıysa ayrı kaynak kayıtlarından ya da kamera kaydından düzeltilir.</li>
+    <li>Jenerik ve TEGM'in istediği kapanış bilgileri eklenir.</li>
+    <li>Ses −14 LUFS. Çıktı H.264, 1080p25, yaklaşık 16 Mbps.</li>
+  </ul></div>
+  <div class="card"><h3>Yayın</h3><ul>
+    <li>TEGM onayından sonra video EBA kanalına yüklenir.</li>
+    <li>Telif kontrolü temiz çıkınca İlk Gösterim olarak planlanır, sohbet kapalı.</li>
+    <li>Çarşamba günü yayından 30 dakika önce sayfa kontrol edilir.</li>
+  </ul></div>
+</section>
+
+<div class="step" id="step"></div>
+</main>
+<footer class="wrap">Çekim saati ve ekip, form yanıtları gelince eklenecek.</footer>
+
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('#tabs a')];
+  const ids=tabs.map(a=>a.getAttribute('href').slice(1));
+  function show(){
+    let id=(location.hash||'').slice(1); if(!ids.includes(id)) id=ids[0];
+    const i=ids.indexOf(id);
+    ids.forEach(x=>{document.getElementById('p-'+x).hidden=(x!==id)});
+    tabs.forEach(a=>{ if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page'); a.scrollIntoView({block:'nearest',inline:'center'});} else a.removeAttribute('aria-current'); });
+    const st=document.getElementById('step'); st.textContent='';
+    if(i>0){const p=document.createElement('a');p.href='#'+ids[i-1];p.textContent='← '+tabs[i-1].textContent;st.appendChild(p);}
+    if(i<ids.length-1){const n=document.createElement('a');n.href='#'+ids[i+1];n.className='next';n.textContent=tabs[i+1].textContent+' →';st.appendChild(n);}
+  }
+  window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0);});
+  show();
+
+
+  // Notlar: süre damgalı not listeleri. Her rol tek belge olarak ortak kayıt yerine (db) yazılır;
+  // cihazdaki kopya, kayıt yerine ulaşılamadığında yedek olarak kalır.
+  // Claude içinde açıldıysa db; dışarıda (herkese açık sayfa) açıldıysa Google'daki yanıt tablosu kullanılır.
+  const STANDALONE = !(window.claude && window.claude.use);
+  const API = 'https://script.google.com/macros/s/AKfycbzKaCBlNecK0NWSEcN9Upm8wRlWEQkTOOtq2nTuZZEQCi5-4jHIsCsxg1Kfk3sKkWGQuw/exec';
+  const dbReady = STANDALONE ? Promise.resolve(null) : window.claude.use('db').catch(()=>null);
+  document.querySelectorAll('.notes').forEach(box=>{
+    const role=box.dataset.role, K='cekim-not-'+role;
+    let st={start:0,notes:[],dirty:false};
+    try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'null')||{})}catch(e){}
+    const list=box.querySelector('.nlist'), stat=box.querySelector('.nstat'), inp=box.querySelector('.ninput'), sync=box.querySelector('.nsync');
+    const keep=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+    const p2=n=>String(n).padStart(2,'0');
+    const clock=ms=>{const d=new Date(ms);return p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())};
+    const stamp=ms=>{ if(!st.start) return clock(ms); const s=Math.max(0,Math.round((ms-st.start)/1000)); return p2(Math.floor(s/60))+':'+p2(s%60)};
+    const sb=box.querySelector('.nstart'); let armed=0;
+    function draw(){
+      sb.textContent=st.start?'Süreyi sıfırla':'Kayıt başladı';
+      stat.textContent=st.start?('Kayıt başlangıcı: '+clock(st.start)):'Henüz başlamadı; notlar saatle kaydedilir.';
+      list.textContent='';
+      st.notes.forEach(n=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=stamp(n.t);const s=document.createElement('span');s.textContent=n.x;li.append(b,s);list.appendChild(li)});
+    }
+    // --- ortak kayıt
+    let ref=null, writing=false, again=false, readonly=false, seen=false, told=false;
+    const say=m=>{sync.textContent=m};
+    async function push(){
+      if((!ref&&!STANDALONE)||readonly) return;
+      if(writing){again=true;return}
+      writing=true; say('Kaydediliyor…');
+      const body={start:st.start||0,notes:st.notes.map(n=>({t:n.t,x:n.x})),updatedAt:Date.now()};
+      try{
+        if(STANDALONE){
+          const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({notlar:role},body))});
+          const j=await r.json(); if(!j||!j.ok) throw {code:'unavailable'};
+        } else await ref.set(body);
+        told=true; if(!again){st.dirty=false;keep()} say('Kaydedildi '+clock(Date.now())); }
+      catch(e){ if(e&&e.code==='invalid_argument'){readonly=true;say('Bu hesabın yazma izni yok. Notlar sadece bu cihazda.')} else say('Kaydedilemedi. Notlar bu cihazda duruyor; bir sonraki notta yeniden denenir.'); }
+      writing=false; if(again){again=false;push()}
+    }
+    function changed(){st.dirty=true;keep();draw();push()}
+    dbReady.then(db=>{
+      if(STANDALONE){
+        if(st.dirty){push();return}
+        fetch(API+'?notlar='+role).then(r=>r.json()).then(d=>{
+          if(!d||!d.ok) throw 0;
+          if(!st.dirty && !writing){ st.start=Number(d.start)||0; st.notes=(Array.isArray(d.notes)?d.notes:[]).filter(n=>n&&typeof n.x==='string').map(n=>({t:Number(n.t)||0,x:n.x})); keep(); draw(); }
+          say(st.notes.length?'Kayıtlı notlar yüklendi.':'Kayıt yeri hazır. Notlar buraya da kaydedilecek.');
+        }).catch(()=>say('Kayıt yerine ulaşılamadı. Notlar bu cihazda duruyor; bir sonraki notta yeniden denenir.'));
+        return;
+      }
+      if(!db){say('Kayıt yerine ulaşılamadı. Notlar sadece bu cihazda.');return}
+      ref=db.doc('notlar/'+role);
+      const timer=setTimeout(()=>{if(!seen) say('Kayıt yerine henüz ulaşılamadı. Notlar bu cihazda duruyor.')},10000);
+      ref.onSnapshot(snap=>{
+        if(!snap.metadata.fromCache){seen=true;clearTimeout(timer)}
+        if(st.dirty){ if(!writing && !snap.metadata.fromCache) push(); return; }   // cihazda gönderilmemiş not var: önce onu gönder
+        if(snap.metadata.hasPendingWrites||writing) return;
+        if(snap.exists){const d=snap.data()||{}; st.start=Number(d.start)||0; st.notes=Array.isArray(d.notes)?d.notes.filter(n=>n&&typeof n.x==='string').map(n=>({t:Number(n.t)||0,x:n.x})):[]; keep(); draw();}
+        if(!snap.metadata.fromCache && !told){told=true; say(snap.exists&&st.notes.length?'Kayıtlı notlar yüklendi.':'Kayıt yeri hazır. Notlar buraya da kaydedilecek.');}
+      },e=>{clearTimeout(timer);say('Kayıt yeri kapandı. Notlar bu cihazda duruyor.')});
+    });
+    // --- kullanıcı işlemleri
+    function add(){const x=inp.value.trim(); if(!x) return; st.notes.push({t:Date.now(),x}); inp.value=''; changed(); inp.focus();}
+    sb.addEventListener('click',()=>{
+      // Kayıt sürerken yanlışlıkla sıfırlanmasın: ikinci basış 3 saniye içinde onay ister
+      if(st.start && Date.now()-armed>3000){armed=Date.now();sb.textContent='Emin misiniz? Tekrar basın';setTimeout(()=>draw(),3000);return;}
+      armed=0; st.start=Date.now(); changed();
+    });
+    box.querySelector('.nadd').addEventListener('click',add);
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
+    box.querySelector('.nundo').addEventListener('click',()=>{if(!st.notes.length) return; st.notes.pop();changed()});
+    box.querySelector('.ncopy').addEventListener('click',e=>{
+      const text=box.querySelector('h3').textContent+'\n'+(st.start?'Kayıt başlangıcı '+clock(st.start)+'\n':'')+st.notes.map(n=>stamp(n.t)+'  '+n.x).join('\n');
+      const btn=e.currentTarget, done=m=>{btn.textContent=m;setTimeout(()=>btn.textContent='Notları kopyala',1500)};
+      navigator.clipboard.writeText(text).then(()=>done('Kopyalandı'),()=>done('Kopyalanamadı'));
+    });
+    draw();
+  });
+
+  // Word şablonu: dosya sayfaya gömülü (kaynak: Cekim Notu Sablonu.docx), izleyicinin onayıyla indirilir
+  const DOCX_B64='UEsDBBQAAAAIAE6lel0IvxIi+wAAACIEAAAcAAAAd29yZC9fcmVscy9kb2N1bWVudC54bWwucmVsc62TTU7DMBCFr2J5T5wUKAjV7QYhdYvCAVxn8iPisWVPEb09FqVpiiqrCy/n2fPep9HMavNtRvYFPgwWJa+KkjNAbZsBO8k/6re7Z75Zr95hVBR/hH5wgcUWDJL3RO5FiKB7MCoU1gHGl9Z6oyiWvhNO6U/VgViU5VL4uQe/9GTbRnK/bSrO6oODW7xt2w4aXq3eG0C6EiECHUYI0VH5DkjyY11EHy6uxy9yxuPe7MDHOZ4JJikFcZ8TorWW0NJ8DJOUgnjICQHY/GM4KSmEx6y7AERx7vNt+FNSCMucCBR74Zz/Wx7FKsXwlHcdkGq1G2cck3SCEBfHvv4BUEsDBBQAAAAIAE6lel2WzBD26AwAAG4/AQARAAAAd29yZC9kb2N1bWVudC54bWztnbty2zgXx18Fo9prWZKtOPrWySi+xSNZ9thWvsl2EAlJGIKXASk7crnNvsFWO+sybdSkckfmvfaAF10irXXxJmHIU1gUQeAAOPjh8A9QHv76+oMpyC2TLretg0Jpe6dAmKXZOrd6B4X2zckv+wXietTSqbAtdlAYMrfw+tWvdzXd1gYmszxiarWznmVL2hFw/a60S+5Ke+TOKe0WCBi33Nqdox0U+p7n1IpFV+szk7rbJtek7dpdb1uzzaLd7XKNFe9sqRfLO6Wd8JsjbY25LrTkkFq31E3MmfPWbIdZcLFrS5N6cCp7RZNKY+D8AtYd6vEOF9wbgu2damLGPigMpFWLTfwybpAqUosaFB+SEnKVeqMiR7F3whqLkglog225fe5MurGpNbjYT4zcPtWJW1NMhqC0+7wxOJL0Dg4Tg6s0X48KmSJq+dMWSzsrjIgyMS6xShNm60xaYlJuTSreyDVTzi3trWeg/LUBBybbcwbnVNoDZ2KNP8/amWWMbak5v4ateJCnu+Y+rzHXfeqMZ6D2YTVjMXfK3m5R61PpsQ8TG6W1jewVXxb35w2VNzAEHSyX5k1V1jZVLapWzRlakeWvDEGr5iytCPXXlhZ0rrqZpfK8pRebWarMW9rfzNIcThBIjA1MQamxBbOir23hRdG0dSYqk2BYqmpsxemRzLX9eLIWoeS0Hb5iexI7yaQvQskpO5s1ZsqAq3t6fy0r5SQ2F1VZ6tE+dcc3S2VxvXAG8zUxNzTBR0r4dGx9qI5O+HEp1cF1qAYDQ+5qtOsx0Am7oKMgK4M7EdS4Uyi++rU4zh19xN9PbMtzVUFX4xC365JTcMFdTYO4OT5h1PXqLqdTSf265Y7zg3moLfo8dMOjZgtbQr5bKg4Kh5VytfwmyubeJ6mlapJyqFowlQZtjdvnKd+F/YN+OJK5TN6ywquLRrt5VG8R/8/g76vj1lHw6Zy8r1/W35Pfjhv+7+SmfdVqv6tfn5E3wafmKfyFma7Oj8nNxWWz3ro5uz5T1XhRZZF7lrq1+sPdOvFeZYH3orSl3nvvf7aYB4qOtGxvsL4bSj/CDzNA7Z1U919U5oB6uQCoMG2pS/w/mMHNGqnskAZ1g5FJYDJXySW9V9HW5VukYWuUCU6CT4KcH58v9JrXEfEhrqwj/g8N8YYOVKZ/oKpnoBpfViv7UUshwxuY4LD+Cc9sJ2m2kh4CdEfc74MCHXi2OnXvYXZHhQXreuvk79ieZ5vrlJC811+rCg6jprO36xd5t3oR5fgpt0WnY3+fSq6rrz04HtoicvjufoLGwuTIRFLSi0wlvMi3bNoLu/sh+/2rgVpuUq+p4E2MJGW06DM5W8TApEmetiICb04O9w4PE1/E0/9JCBaWWILBwjJPg7CgiPLGTL+0cxp5I+zg196AgDLdm68vl3bi6+O2/5uBpKH/YiFsVtyS27rgPSvplAbrWybHeaKhCyf1t4rrSc1dKlwWp03i1lTqJMCV415OB7gobfWYX1sQucIuI7lIbhrJbdBhMPJIh355ENTqBSP/I3EpbGg9QXIYjJPAvqasg12EdOrlZ/iwxYacWLZHmM6HthyYr5eqPufaGwqW1NPkrndJJe1J6vSjZlgDM8rJxa26oYb54ibCtTN93Ma4ieMCcwNQ+T4e/0+UYt2gOjO5O2QWt4hHjWAk9GAUPAQj2Mgmmv9oCuVtdV0HiU3HV4dMCibR8Rs6/j21RDD68kCGlOiU9BjEgSF1wP3UgoDQt1iYxiFMMMnRzRu6+diQ6nEL6fmfpf9omcyE5Q94VjKDWeDZGoGHGTqX3NwC98dDAvveGuTYIl8eeFcdDRgG7jKhMvdwMDYONpKqp2NcQCCB4JLElPheCNzDAFD5P2LAGAmmMSOeHElG/yMsa6MLHf+zCGMTRqBNR+OGWqBE1OZA5GXDf/Q/+o8GgRzcJByCj0U4xP4OlzAyG2yszO7bwVIzLTsr8X7FjNPCtKVOu/Yfw4AwreKSO6IKNOAxeD5KJdCqwjccdGpwQ3EPUd3iQ5AscptcQGZw+30wssBYMHIB8vBsG3difqKdmFIlWRDN7sSMx2EmufJisvj51w2ajnjLQJLJ9fdgJo3JxUrW7au43OUCyp+UTson8AuJucGNlpSC0XBFicvftdZt3yB4/nV1/OwNm0mQQ8wR8xRi3jomF82j9nNBT24XCDqCnk7QG+2r0/ZRnQDw8Lj6rFk/rDeW7mIueyS1F+1fxo+k2AeqbfJAKmdiCOfBD97WR1WDvOaJ15yJE+Q1tbyirEDsc4g9ygrkNXu8oqxAXtPBK8oKxD6H2KOsQF6zxyvKCuQ1HbyirEDsc4g9ygrkNXu8oqxAXtPBK8oKxD6H2KOsQF6zxyvKCuQ1HbyirEDsc4g9ygrkNXu8oqxAXtPBK8oKxD6H2KOsQF6zxyvKCuQ1HbyirEDsc4g9ygrkNXu8oqxAXtPBK8oKxD6H2KOsQF6zxyvKCuQ1HbyirEDsc4g9ygrkNXu8oqxAXtPBK8oKxD6H2KOsQF6zxyvKCuQ1HbyirEDsc4g9ygrkNXu8oqxAXtPBK8oKxD6H2KOsQF6zxyvKCuQ1HbyirEDsc4g9ygrkNXu8oqxAXtPBK8oKxD6H2KOsQF6zxyvKCuQ1HbzGskIdOmK21x318vbIlQ7thc2ZNpB8RBWrKoEM5ZwuuBJCcqhDOqxrSzCQNDPO/f3fP39YKVfLb+bePx8TPvP++QThp1160Wg3j+ot4v8Z/H113DoKPp2rF9HX35Pfjhv+7+SmfdVqv6tfn5E3wafmKfyFma7Oj8nNxWWz3ro5uz5bMC5L3BrJux/p1on3Kgu8F6Ut9d41c0nL9gbrO6D0Izwwg9LeSXX/RWUOpZcLUArTljrD/4MZ3KyRyg5pUDcYmaS8U66SS3pPpcdcvkUatkaZ4CT4JMj58flCr8XzFw5xZR2x6NbzciKVOmLFew8deHYS4HdXuPMsyL/kvrOgxNN3nQUFOIyazt6uX+Td6kWiODl2W3Q69vep5Lr62oPjoS1ibbqfoLEwOTKRlHx6cbe7P724o15TwbvB8m7SJJQfKD++vfxQ0d615cAUA3dQe/ZiD+lFer8jvQ06DEYe6dAvD4JavWDkfyQupR5/guQVd+swoOOU+BmnxHtqUGJyQ9pd2xoQg1pUBCNyy4jLbvkQNCtGeUT6p0L61H+8ZZbgxpo0Y6THaZHhaXFOXYz0iHSWkG4MBDUAYkNQonNLMItZAPbQosbyOP/VRvlq27TlsctTtv/9DC+22JATy/YI0/lQre1fL93Lda69oWBJPU3uepdU0p6kTj9qhjUwo5xc3KptsjBf3ES4dqaP2xg3cVxgbgAq38fj/8n+L2yPcIs41BNUD0bBA8TXIaBJif/RNojuP3558PzH4MF/JEMmBZPo6Q093QhGQ9plHukHoy/gZ+kFI9hw3xrf4ZTPqXRMOkkahMHBVBvz6PdN/U47wnYH97CJEqhNFHA74G3Y4OgYdS0Y3UfjgU7e0MlHimmQZS5EiBow6yiwDRueLNhyi1DLttwt4jEQFrYFFwQ3Kfp6Q19fkI7/WfiPps5IHzYFuYoRapfQYya/rwHUBoSQ3tyaMoIdgsmUqN7gGejsw3VYWqblIWj8aHHGo2Ha8pug/ygZYDm92ZrcDamlU4twj3eoBK3WY/5HOOjU4LANpZYi1IKliM7lNrmAzOBliCWKcYjuKsCos218aPoTPTSd/AB19qHpeBxmkpOfUz35LLUj3jIKLcBfwy5ZoLp9FbS7XED5k9JJ+WR3weBGK0XBaLhQxFXtWouxbxA8/7o6xh/RIubZxrx1TC6aR2389S2Cnm3QG+2r0/ZRnQDw8JvSs2b9sN7Afw3C3fpUzIO0/HQdVQ3ymj1ecyZOkNfU8oqyArHPIfYoK5DX7PGKsgJ5TQevKCsQ+xxij7ICec0erygrkNd08IqyArHPIfYoK5DX7PGKsgJ5TQevKCsQ+xxij7ICec0erygrkNd08IqyArHPIfYoK5DX7PGKsgJ5TQevKCsQ+xxij7ICec0erygrkNd08IqyArHPIfYoK5DX7PGKsgJ5TQevKCsQ+xxij7ICec0erygrkNd08IqyArHPIfYoK5DX7PGKsgJ5TQevKCsQ+xxij7ICec0erygrkNd08IqyArHPIfYoK5DX7PGKsgJ5TQevKCsQ+xxij7ICec0erygrkNd08BrLCnWI3pzrMs2L+9+7VnUr/5Ve7lTDjsD36j7EWvgO76EGr0EttvQk5aHMUIXAwWoIbCf0e6hGwnFRZirhm+qicYSX8EZX1bBPLvbDd7oeFF7shLV0bTt8Q3J82ht44WnsCqfXGpg3MNrhmW5r6lWxyiS32CX3NGhvJYIDOpj0DL52bH0YfoEiAxO68eofUEsDBBQAAAAIAE6lel0RIX/nkQQAALUeAAAPAAAAd29yZC9zdHlsZXMueG1s5Vnbkto4EP0Vl98zYDCXoUJShAmVqcomU9lJ7bOwBahiS15JhGG/flsXG4PtgbGBmiRPoG6p1ad12hyLt++f4sj5ibkgjI5d76btOpgGLCR0OXa/P87eDF1HSERDFDGKx+4WC/f9u7ebkZDbCAsnDkb3S8o4mkfg3Xi+s/F6rgNRqRjFwdhdSZmMWi0RrHCMxA1LMAXngvEYSRjyZStG/Mc6eROwOEGSzElE5LbVabf7aRh+ShS2WJAA37FgHWMq9foWxxFEZFSsSCLSaJtTom0YDxPOAiwEVCKOTLwYEZqF8fxCoJgEnAm2kDcAxmakQ8Fyr62/xdEuQO9lATppAFX+kAV3eIHWkRRqyB+4HdqR/pgxKoWzGSEREDJ2J5wg2H4zCkRugJGQE0FQzrSaUJHNb+nT/g/MP1E0djteapmq0Dlby25sPnPpJNnIzDrIXTMJQsltAhRKEEdLjpKVSkS77sOx+0Wdjc4tNCuBq7oOFMVqrU7DTtLp/TvTp2k21GGKW0lF2r1tHpWlZC/J17hiO0evMZuuyQMnjAN/0zm3t7ZaOCafSBhiaibSFQnxPytMvwscapOcR+bU4Ms9DbMkwyekUgHWtk0o8E9xFP2FzGyWVE+N8EKWeL320PjnTEoWV6/nZLl6JgBUNp+MGVoGVJS8/HQfiYQSHtbXWE2iCMr0lZYdNMVPKsVnCJD1w47EvX6RxMaWI/GLIHzCSD0zi6S0Dse2zXmQBCxiPOu+jwP/Q++wT7udIkRjawixUwnR7ng1iJ2SUzS2hhC7lRC7F4Pozfy7ge3LHES/BKK2NYToV0K0O54HItEDMhX6s+JMG0LpVUKxjLkoIRsm369M3pL7olSrm/zfkjO6LKRuzWfMe25iaf7UTfYzEfIh8xzmrLzOzn0s91N0RXkaU5QoLVpIILD2ulUrio5u+qQ8KjryFQeVphclKFD0A9W4kBikNyhfSxU743hr+37P708Uegm6Fk+VD/QD6PzsRynjYvbI2z3gjK3ucX8g84gwbd8Wir3nPGPFB9ZzWOIXK6Gv06KEkCxoIB9Ksj1ZlFZxwtvnRA2URRWhUNZXEBdECSTXelypafWu0xR6UV0o6PWVxdWg+52m0IuqQ0GvrziuBr3fbQq9qFIU9PoK5WrQh35T6EWNo6DX1zdXg+61e02xD0qx25+LV42902+KfViKPb17eM3Y/UFT7Lel2G26rxp7f3gi9mAF4AOItP9eAz4eEfqj+GKTecqKYG8EMyWu7i6P3aqVYC1732n3+l2QVWZJalT3uuZ66bjQLEc6Y0xSJvE3vMAcLs2LN1gLO8Ph2ZRzQT9+6rYScLcvJxFZZruJNRyDCDhJ9CZ1ZXaK/hEIWw1cKu8xzitOpPZ82CmUvXkdqtgP/3TorQFhB37i7ODbWv2PgdaSlb705G5mbO/s3cykndOITxn0w6qmExw1w9lV52Q6VRX6bGS7ZHk+0vD5bsNmwu/YbBZ7aa+lsF/carmgf1inHSI/LKn1n6XP8kf3K7TZZziaL+t4DubDsqhTc6jxXau1dumn38S7/wFQSwMEFAAAAAgATqV6XSn7vzpnAQAArQIAABEAAABkb2NQcm9wcy9jb3JlLnhtbKWS307CMBSHX2Xp/VY2DJpllESFG8WYOOKfu9oeoGHtlrYweALfgmfwHcT3shtsSOTOy/b39es5p00Ga5l5K9BG5KqPwqCDPFAs50LN+miSjvwr5BlLFadZrqCPNmDQgCSsiFmu4VHnBWgrwHjOo0zMij6aW1vEGBs2B0lN4AjlwmmuJbVuqWe4oGxBZ4CjTqeHJVjKqaW4EvpFa0QHJWetsljqrBZwhiEDCcoaHAYhPrIWtDRnD9TJL1IKuylcR2fQJmzptREtWJZlUHZr1NUf4pfx/VPdqi9UNSkGiCScxVbYDMjXByyE9B5yu/S+t/TdTXGZuAsOcQUyDdTmmrwOd9vdZzq8q/Nmtxp1Ro0duzeZCuDXGzJRvqISeIL/ZhWuYSWq9yRhTbRLd1k9hL0buOfaivdDaJLn7s1tOkIk6kQ9Pwz9qJeGl/FFFEdXQa/bfatKO3EcpfJQxL+sjYTUlZ9+MfIDUEsDBBQAAAAIAE6lel0fo5KW5gAAAM4CAAALAAAAX3JlbHMvLnJlbHOtks9OAjEQh1+l6Z2dBY0xhsLFmHAzBh9g0s7uNtI/mQ6Kb29DNIqBhQPHTn/z9etk5std2Kh34uJTNHratFpRtMn52Bv9un6a3OvlYv5CG5SaKIPPRdWWWIweRPIDQLEDBSxNyhTrTZc4oNQj95DRvmFPMGvbO+C/DH3IVCtnNK/cVKv1Z6ZL2KnrvKXHZLeBohx54l+ikpF7EqM/Ejtw3+WmYjUct5ldbnP6pxBI0KEg2MQ0yVy7WTyVX6Hq8lzLZZ8YE7q55nhoJxQduXElzHnM6PaaRnZbJIUzI9pnfpTgYDEXX1BLAwQUAAAACABOpXpdWHnbIpIAAADkAAAAEwAAAGRvY1Byb3BzL2N1c3RvbS54bWydzkEKwjAQheGrlOxtqguR0rQbce2iug/ptA00MyEzLfb2RgQP4PLxw8druldYig0Se0KjjmWlCkBHg8fJqEd/O1xUwWJxsAshGLUDq65t7okiJPHARQaQjZpFYq01uxmC5TJnzGWkFKzkmSZN4+gdXMmtAVD0qarO2q0sFA7xx6mvV2/yLzmQ+7zjZ7/H7On2DVBLAwQUAAAACABOpXpd4vyd2pMAAADmAAAAEAAAAGRvY1Byb3BzL2FwcC54bWydzkEKwjAQheGrhOxtqguR0rQbce2iug/JtA00k5AZS3t7I4IHcPn44eO1/RYWsUImH1HLY1VLAWij8zhp+Rhuh4sUxAadWSKCljuQ7Lv2nmOCzB5IFABJy5k5NUqRnSEYqkrGUsaYg+Ey86TiOHoL12hfAZDVqa7PCjYGdOAO6QfKr9is/C/qov38o+ewp+Kp7g1QSwMEFAAAAAgATqV6XZyJyZHSAQAArQYAABIAAAB3b3JkL2Zvb3Rub3Rlcy54bWzVlM1u4yAQx1/F4p7YjrqrlRWnh6266m3VtA9AMY5RgUGA7ebtO9jYST8Upc2pFzAw85v/MGbW1y9KJh23ToAuSb7MSMI1g0roXUkeH24Xf0jiPNUVlaB5SfbckevNui9qAK/Bc5cgQbuiN6wkjfemSFPHGq6oWyrBLDio/ZKBSqGuBeNpD7ZKV1meDV/GAuPOYbi/VHfUkYhTH2lguMbDGqyiHpd2lypqn1uzQLqhXjwJKfwe2dnvCQMlaa0uImIxCwouxSgoTpOHPSfu6HIDrFVc+yFiarlEDaBdI8whje/S8LCZIN2pJDolJ7ve5FeX1eDG0h6nA/Ac+dXopOSo/DQxz86oSEDMHudIeBtzUqKo0IfA37qao8vNf30NsHoPMPiiLinOPwutOdDEZbQ7/TyzwsP+AisW+Tg1d5mYbUMNvkDFirudBkufJCrCkiV460n4rclxy0n6wu8NWjhuqKUeLMEtUZVkkQ+GZhj+2zA5QxlGQANae46vGztcX0gRcl5dzYv7NoSkrQeSbtbp7D4O8Xvr9zJE76gsyW1Uc89rbrFn8ugYjSexeBz3Z9wsez4I8YZx8vo0XQbaC90OXWb7PvXsJ2T+aQanbuFo4TavUEsDBBQAAAAIAE6lel3Sd/y3bQAAAHsAAAAdAAAAd29yZC9fcmVscy9mb290bm90ZXMueG1sLnJlbHNNjEEOwiAQRa9CZm8HXRhjSrvzAEYPMMERiGUgDDEeX5Zd/vz33rz+8ma+3DQVcXCcLBgWX15JgoPn43a4wLrMd96oD0JjqmqGIuog9l6viOojZ9KpVJbxvEvL1MdsASv5DwXGk7VnbPsG4PIHUEsDBBQAAAAIAE6lel0/So6NxgEAAJIGAAARAAAAd29yZC9lbmRub3Rlcy54bWzNlM1y2yAQx19Fw91G8qSdjsZyDk3bya0Ttw9AELKYAMsAkuq370pCkvMxHie+5AIIdn/7X1bs9vafVkkrnJdgCpKtU5IIw6GU5lCQv39+rr6R2922y4UpDQThE7Q3Pu8sL0gdgs0p9bwWmvm1ltyBhyqsOWgKVSW5oB24km7SLB1W1gEX3iP8OzMt8yTi9GsaWGHwsAKnWcBPd6CauafGrpBuWZCPUslwRHb6dcJAQRpn8ohYzYJ6l3wUFKfJw10Sd3S5A95oYcIQkTqhUAMYX0u7pPFRGh7WE6Q9l0Sr1WTX2ezmuhrcOdbhtAAvkV+OTlqNys8Ts/SCivSI2eMSCc9jTko0k2YJ/KGrObnc7Mv7AJuXAIvv55ri/HLQ2IUmr6Pdm6eZZcS7WLHIp6n568Tsa2bxBWqe3x8MOPaoUBGWLMFbT/rfmpx0nKTLw9GigReWORbAEdySZUFW2WBnh+G36ydvGccAaMCqIPBxYzvrciX7lDc388dD00dkTQBCd1s6u49DXO/DUfXRW6YK8mMU8yAq4bA/iugXbaNUPI3bM2wWPR/00YYxOr2VKgcTpGmGBrN/mXb6+bN+U/+ZG1jWfvcfUEsDBBQAAAAIAE6lel3Sd/y3bQAAAHsAAAAcAAAAd29yZC9fcmVscy9lbmRub3Rlcy54bWwucmVsc02MQQ7CIBBFr0JmbwddGGNKu/MARg8wwRGIZSAMMR5fll3+/PfevP7yZr7cNBVxcJwsGBZfXkmCg+fjdrjAusx33qgPQmOqaoYi6iD2Xq+I6iNn0qlUlvG8S8vUx2wBK/kPBcaTtWds+wbg8gdQSwMEFAAAAAgATqV6XToKgXizAQAAkgUAABEAAAB3b3JkL3NldHRpbmdzLnhtbKWUzW7bMAzHX8XQPbEdrNtg1C22Fdt6GHZI+wCMJMdCJFGQZLt5+9J2HPcDKJLmJBokf/yLtHh9+2R00kofFNqS5cuMJdJyFMpuS/b48HvxnSUhghWg0cqS7WVgtzfXXRFkjBQUEgLYUHSOl6yO0RVpGngtDYSlUdxjwCouOZoUq0pxmXboRbrK8mywnEcuQyDQL7AtBHbAmfc0dNKSs0JvINKn36YG/K5xC6I7iGqjtIp7YmdfJwyWrPG2OCAWR0F9SjEKOhxThj+l7phyh7wx0sahYuqlJg1oQ63cfI3P0shZT5D2o0u0Rk9xncu/XDaDOw8dHTPwFPliTDJ6VP4xMc9OmEiPOGacIuF1zUmJAWXnwp9qzYvm5lfnAVZvAY4e1CXD+eOxcTNNXUa7t7sjq3/XZ7AOQ355tXCZmHUNjl6g4cX91qKHjSZFNLKEup70vzXrN45QwWnY/wS+21IvrBjS0sElK2h0fIDNOqJLuqIFXbJvq4wNbtlK+8OK/0L8lSBo2U0RFeggx5hxiczWetxvU2R+xci0YEjZq33zDwVJ74rGnzGRvmQ61yRzWqc3z1BLAwQUAAAACABOpXpdY+1e1iMBAABDAwAAEgAAAHdvcmQvZm9udFRhYmxlLnhtbJ3SUW+CMBAH8K9C+q5FM40hoi/Lkr1vH6C2RZr1eqRXp3z7HQwZiS+yB6C0+f9y13Z/vIHPvm0kh6EUq2UuMhs0GhfOpfj8eFvsREZJBaM8BluK1pI4HvbXosKQKON0oAJ0KeqUmkJK0rUFRUtsbODFCiOoxL/xLEHFr0uz0AiNSu7kvEutXOf5VgxMfEbBqnLavqK+gA2pz8toPYsYqHYN3bXrM9oVo2kiakvEHYP/9UC5MDKrlwcInI5IWKUlNzNU1FMcX+X9CPwfsJkHrB+Arba3ecZuMCQnp44z85zt6Dgzcf5XzAQgk0w9S1nf91V2WZVUraieinw55xS1GbkWuj0CXbyfA0Z18izxqWd8cPww3L25/+7TD+2tn+9aEPLwA1BLAwQUAAAACABOpXpd0nf8t20AAAB7AAAAHQAAAHdvcmQvX3JlbHMvZm9udFRhYmxlLnhtbC5yZWxzTYxBDsIgEEWvQmZvB10YY0q78wBGDzDBEYhlIAwxHl+WXf789968/vJmvtw0FXFwnCwYFl9eSYKD5+N2uMC6zHfeqA9CY6pqhiLqIPZer4jqI2fSqVSW8bxLy9THbAEr+Q8FxpO1Z2z7BuDyB1BLAwQUAAAACABOpXpd1G0/bCcGAADKHwAAFQAAAHdvcmQvdGhlbWUvdGhlbWUxLnhtbO1ZzW4bNxB+lcXeG8u2ZMVGlMCWrDiJnRiRkiLH0S61S4u7XJCUHd2K5NRLgQJp0UMD9NZDUTRAAzTopQ9jIEGbPkSHXEm7lLh1fuwiQG0BEsn9ZvhxZjgcc6/deJww75gISXna8lev1HyPpAEPaRq1/Af97mdXfU8qSENgPCUtf0Kkf+P6NdhSMUmIh9Kp3IKWHyuVba2syACHQV7hGUnx2ZCLBBR2RbQSCjhBrQlbWavVNlYSoKnvpZCg0nvDIQ2I19cq/bnyXYZfqZJ6IGCip1UTS8Jgw9Gq/pET2WbCOwbW8nGekJ/0yWPlewykwgctv2b+/JXr11bmQkxVyJbkuuZvKjcVCEdrRk5Eg7lgvd6ob2zP9RsAU8u43ebuxu7GXJ8BQBDgSnMuts7mWrs+xZZAedOhu9PsrK9a+JL+9SX8dkN/LLwB5c36Er7bbRc2LIHyZmMJ39jZ3OnY+g0ob24s4Zu17U69aeENKGY0HS2ha42N9fZstXPIkLM9J3yzUe8216bwAoWdeXTl8qmqirUEjrjoIsA4FxRNPTXJyBACxLWB0YGg3j6NYgy8DFIucbi2VuvW1vFbf+qmZTwKWwRK0vlQIJeGNB9PBoJmquXfRq1+CfL61avTJy9Pn/x2+vTp6ZNfpnMvy+1BGpXl3v749d/Pv/D++vWHt8++ceNlGf/m5y/f/P7Hv6nHFZdoffvizcsXr7/76s+fnjng2wIGZXifJkR6d8mJd58nuEDHBGQg3k+iHwMtS2ynkYQUtIwDvatiC313AgwcuB1i2/GhwHThAt4cH1mEe7EYK+oA3okTC3jAOdvhwrmmO3qushXGaeSeXIzLuPsAx6652wte3h1nGPfUpbIdE4vmIUOXQ0RSojz9jI8IcYg9otSy6wENBJd8qLxH1NsB6jRJnw6saCqE9miCfpm4CKK/LdscPPR2OHOp75BjG4l7A5hLJWGWGW/CWEHiZAwJKyP3QcUukr2JCCyDS4Wejgjj3m5IpHTJ3BO43pLMHUwzbrcfsEliI4WiIxdyHzgvIzt81I4hyZycaRqXsbfkCEMUvEOunCS4vUN0H/0AaaW7H1Jiufvsvf0A05A7QPSTsXBtCcLt/ThhQyAu5dsisVLstqDO6NgZR1Zo7xPC4ARCQrwHt1x4nlk2L0jfjjGr7BGXbW6DHau6nxKJtZIubhyOpdIK2R6JeAWfg8lC4plAmoCo0nwXvW6FLh51iTNeWTCyUinFGhDjxUninkQd76L1MAYrrHRfuuN1Iiz/vcseQ5mjD5Ah7y2Dif2dbdMHZk1QBEwfsMpwpVsUsdxfiOjtZMTGTrmhvWkLN2B1ZBU9CU3PrIAWap/GxdU+WGG8/v75hdU751/pVCWTxfqmCrdY1bS5COmnX9R0YJweEjxHLmuay5rm/1jTVO3ny0rmspK5rGT+s0qmKF7MFdDsosdoSSpvfYaUsZ6aMLIvTdkjce+HXRw0HSM0v2TKYmxOp7NwkQDT9gRXn1MV92LIcBolcBnmuZxqj6SXcYm1kxl2qje11zg54GE+uro6u9pEAVDFONZes3Gs1FQ+utEs7vDm6k0vMnetMwJa9n1IlCazSaw7SDRng2eQMCs7FxabDhZXtfpKFuZn6hU8nzzcE2iVes4IIw6jOmz5Q2DSRKKGT518EQ6vsqm9erxbX1rlpqZ8Pg63SJSiziZRisYYj5HF4XN2+WbhWYueNsUyjebVi3K5TikLmYKlds87we233kBVAWSoB/+BwmaSoU6p8xawCN/CBGpq7A/JM5mQqgMyzmHmUW6DhCoiPEYTDPuyK1hacFtdw9zwyZLbxL39qZEzP2Unk+GQBKpipOjis1yJ8+lHgnWHj5F0Lw5PvAEbi/uAhmo0V7UBQyrxoJxaM6T4imse4IUVF7JWHvHGmtYbmGKrAstimB4w5dyew017Tqm0FsN2cWV2f7qgQaQd9dHn8NlCC8mz4jzRh6g7j1zosV8iVhwBFrE8iy+mvc1Z2qs6MD7+bChRKyazqGnGDmpVx8g5lgil6ebRWXVcXMTBsBi8+qyYFZymt/TGmw+OcAN0sIwdMyXzO7PHWJcjqVxsnhSM6PV/AFBLAwQUAAAACABOpXpd9y7sCpwCAAAMDgAAEgAAAHdvcmQvbnVtYmVyaW5nLnhtbNVXS27bMBC9isB9ok/kJBCiBG2DFC76A+oegJZomzB/ICkp3nXfRXfttujRepIOJUv+BE1tOQWcjUfkzLx5HHKG9NXNPWdeSbShUqQoPA2QR0QmcyqmKfo8uju5RJ6xWOSYSUFStCAG3VxfVYko+JhoMPN4lgynQmo8ZmBQhbFXhQOvUmGMPEAXJqlUlqKZtSrxfZPNCMfmlNNMSyMn9jST3JeTCc2IX0md+1EQBvWX0jIjxkCMV1iU2LRw/CGaVESAciI1xxaGeupzrOeFOgF0hS0dU0btArCD8xZGpqjQIllCnHSEnEvSEFqK1kPvErdxuZVZwYmwdURfEwYcpDAzqlbL6IsGylkLUj62iJKz1RaE8WF7cKtxBWIFuAv9vHHirGH+OGIY7LAjDqLz2IXCZsyWCcdUrAL3Ss1acsPBfgDRNoCCajtkc15rWagVGj0MbSjmHZYr+j2wlpu8vjRzGJlPM6wIci0Hj43VOLPvC+5tjIY5tC7k2k6iCXQr7Sab7vRiYol+qQmepyioUXjBLH1LSsJGC0UAqMQMGC7GmubvnI45HfKdLSsZGFAQzhs+LRQhVHIJSQlrtDpaCxI2XtAa73g3OS4YI7bDG5H7TvX7x7du/k3WzjIyWZqrj9oJKnLQuekUXUQ1jxkW07pFn50HztZfGoMErG3qLjdPTv3rvtTDOO7BPfoP3L//3Jd7FALXvbmfHcWRiS4ve3CHy/sIzgxQ7cF9cBRnJj7rU6vwPDmCMzMI+tTqxXFwv+hTq/DOPQLu5/FutQpy7f775+Xomuizuxy//OrRLTaSF0EB7pQ8IAV+8Nu8JLbyOXQR1tcAKB/gPxPkxKWozUC34jXdyqsJ3qrqMcR7EDz6e/Do6YM3sjkM138AUEsDBBQAAAAIAE6lel3q4XZQoAEAACgIAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLVVy07DMBD8lShX1LhwQAi15cDjCBzgA1x7kxrih+xNaf+edZJWSmlKoc0lynp2dsbetTy5W+kyWYIPypppepmN0wSMsFKZYpq+vz2NbtK72eRt7SAklGrCNF0gulvGgliA5iGzDgwhufWaI4W+YI6LT14AuxqPr5mwBsHgCGONdDZ5gJxXJSb3zXosPU2VjvnOFGnyuKLlxk6M2UHGh4MupV74M+c3yly7DiPGhxmFyjuMGB9mhGVxQefYYdFaL4s7VyrBkRLZ0sidPozaHmQeyjonLJQLPwQIDUcp7BJj/E9nNs+VAGlFpYmS2XleBcoG+URFOiJWItbH9kIT6pWEU3S+rJfOWwEh0HDrMtsimivTnMwr9/jMNdVmMZ1tU9rtDuIj4LqEtjW7BhrsJPnNIAjrYUTCDjyqPXpk8JXQQBfWwzk3LKqAVh8nXaeeUxziNEmQR8lT6UE7bSo9B0//+5u9hQc1kVuLxmLfxG3hQU1QTw542KDDXjtApL++i9eiA7eCCvF5CX2taOFzmkB6tXv0aqj5Xm4kWf30z74BUEsBAhQAFAAAAAgATqV6XQi/EiL7AAAAIgQAABwAAAAAAAAAAAAAAAAAAAAAAHdvcmQvX3JlbHMvZG9jdW1lbnQueG1sLnJlbHNQSwECFAAUAAAACABOpXpdlswQ9ugMAABuPwEAEQAAAAAAAAAAAAAAAAA1AQAAd29yZC9kb2N1bWVudC54bWxQSwECFAAUAAAACABOpXpdESF/55EEAAC1HgAADwAAAAAAAAAAAAAAAABMDgAAd29yZC9zdHlsZXMueG1sUEsBAhQAFAAAAAgATqV6XSn7vzpnAQAArQIAABEAAAAAAAAAAAAAAAAAChMAAGRvY1Byb3BzL2NvcmUueG1sUEsBAhQAFAAAAAgATqV6XR+jkpbmAAAAzgIAAAsAAAAAAAAAAAAAAAAAoBQAAF9yZWxzLy5yZWxzUEsBAhQAFAAAAAgATqV6XVh52yKSAAAA5AAAABMAAAAAAAAAAAAAAAAArxUAAGRvY1Byb3BzL2N1c3RvbS54bWxQSwECFAAUAAAACABOpXpd4vyd2pMAAADmAAAAEAAAAAAAAAAAAAAAAAByFgAAZG9jUHJvcHMvYXBwLnhtbFBLAQIUABQAAAAIAE6lel2cicmR0gEAAK0GAAASAAAAAAAAAAAAAAAAADMXAAB3b3JkL2Zvb3Rub3Rlcy54bWxQSwECFAAUAAAACABOpXpd0nf8t20AAAB7AAAAHQAAAAAAAAAAAAAAAAA1GQAAd29yZC9fcmVscy9mb290bm90ZXMueG1sLnJlbHNQSwECFAAUAAAACABOpXpdP0qOjcYBAACSBgAAEQAAAAAAAAAAAAAAAADdGQAAd29yZC9lbmRub3Rlcy54bWxQSwECFAAUAAAACABOpXpd0nf8t20AAAB7AAAAHAAAAAAAAAAAAAAAAADSGwAAd29yZC9fcmVscy9lbmRub3Rlcy54bWwucmVsc1BLAQIUABQAAAAIAE6lel06CoF4swEAAJIFAAARAAAAAAAAAAAAAAAAAHkcAAB3b3JkL3NldHRpbmdzLnhtbFBLAQIUABQAAAAIAE6lel1j7V7WIwEAAEMDAAASAAAAAAAAAAAAAAAAAFseAAB3b3JkL2ZvbnRUYWJsZS54bWxQSwECFAAUAAAACABOpXpd0nf8t20AAAB7AAAAHQAAAAAAAAAAAAAAAACuHwAAd29yZC9fcmVscy9mb250VGFibGUueG1sLnJlbHNQSwECFAAUAAAACABOpXpd1G0/bCcGAADKHwAAFQAAAAAAAAAAAAAAAABWIAAAd29yZC90aGVtZS90aGVtZTEueG1sUEsBAhQAFAAAAAgATqV6Xfcu7AqcAgAADA4AABIAAAAAAAAAAAAAAAAAsCYAAHdvcmQvbnVtYmVyaW5nLnhtbFBLAQIUABQAAAAIAE6lel3q4XZQoAEAACgIAAATAAAAAAAAAAAAAAAAAHwpAABbQ29udGVudF9UeXBlc10ueG1sUEsFBgAAAAARABEAXwQAAE0rAAAAAA==';
+  const dl=document.getElementById('dl'), dlstat=document.getElementById('dlstat');
+  const dlReady=(window.claude && window.claude.use) ? window.claude.use('downloads').catch(()=>null) : Promise.resolve(null);
+  dlReady.then(d=>{ if(!d){dl.hidden=true; if(STANDALONE) document.getElementById('dla').hidden=false; else dlstat.textContent='Bu görünümde indirme kapalı. Şablonu çekim ekibi yöneticisinden isteyin.';} });
+  dl.addEventListener('click',async()=>{
+    const d=await dlReady; if(!d) return;
+    dlstat.textContent='Hazırlanıyor…';
+    try{
+      const bin=atob(DOCX_B64), bytes=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      await d.save({filename:'Cekim Notu Sablonu.docx',data:bytes});
+      dlstat.textContent='İndirildi.';
+    }catch(e){ dlstat.textContent=(e&&e.code==='declined')?'İndirme iptal edildi.':'İndirilemedi. Biraz sonra yeniden deneyin.'; }
+  });
+
+  const KEY='cekim-rehberi-v2';
+  const boxes=[...document.querySelectorAll('.check input')];
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+  function update(){
+    const n=boxes.filter(b=>b.checked).length;
+    document.getElementById('pc').textContent=n+' / '+boxes.length+' hazır';
+    document.getElementById('pb').style.width=(boxes.length?n/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(b=>{
+    if(saved[b.id]) b.checked=true;
+    b.addEventListener('change',()=>{saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};update();});
+  });
+  document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);saved={};try{localStorage.removeItem(KEY)}catch(e){};update();});
+  update();
+})();
+</script>
+
+</body>
+</html>
