@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Çekim Günü Bilgileri – Okul</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: üstte sekmeler, her sekmede beyaza yakın kartlar; zemin kırık beyaz-gri arası. Tek tema (açık). */
+:root{
+  --red:#c3262b; --red-soft:#f8e9e9; --bg:#f1f2f4; --card:#fbfbfc; --ink:#262b33; --muted:#5f6873; --line:#e1e4e8;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:1.6rem 1rem}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(21px,4.4vw,27px);line-height:1.25;margin:.25rem 0 .7rem;font-weight:700;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.facts b{font-weight:600}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a:hover,nav a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+nav a[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
+main{padding-block:1.2rem 2.5rem}
+.panel > h2{font-size:22px;margin:0 0 .2rem;font-weight:700}
+.panel > .sub{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.card h3{font-size:15px;margin:0 0 .4rem;font-weight:700;color:var(--red)}
+.card.warn{background:var(--red-soft);border-color:#ecc9c9}
+.card p{margin:.3rem 0}
+.card ul,.card ol{margin:.2rem 0;padding-left:1.2rem}
+.card li{padding:2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px}
+.grid>.card{margin-bottom:0;min-width:0}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.check{list-style:none;padding:0;margin:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.check input{width:18px;height:18px;margin:4px 0 0;accent-color:var(--red);flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.blank{display:inline-block;min-width:8ch;border-bottom:1px dashed var(--muted)}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.bar div{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+button,.step a{font:600 14px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button:hover,button:focus-visible,.step a:hover,.step a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+.step{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.step a.next{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
+input[type=text]{font:16px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;flex:1;min-width:0}
+input[type=text]:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.nrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.nstat{font-size:14px;color:var(--muted)}
+.nlist{list-style:none;padding:0;margin:4px 0}
+.nlist li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.nsync{font-size:13px;color:var(--muted);margin:6px 0 0}
+.nlist b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card a{color:var(--red);font-weight:600}
+footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">YEĞİTEK · Darıca Deniz Yıldızları MTAL için</div>
+  <h1>Okuldan Öğrendim Yapay Zekâ Turnuvası Bilgilendirme Toplantısı – Çekim Günü Bilgileri</h1>
+  <div class="facts">
+    <span><b>Tarih:</b> 30 Kasım 2026 Pazartesi</span>
+    <span><b>Ekibin gelişi:</b> 12.00</span>
+    <span><b>Çekim:</b> 14.00–15.00</span>
+    <span><b>Oda teslimi:</b> 15.30</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card">
+    <p>Stüdyo formuna verdiğiniz yanıtlar için teşekkür ederiz. Okuldan Öğrendim Yapay Zekâ Turnuvası Bilgilendirme Toplantısı'nın videosunu okulunuzun <b>radyo stüdyosunda</b> çekmeye karar verdik. Videoyu yaklaşık 20 bin öğretmen izleyecek; 3 Aralık Perşembe günü EBA YouTube kanalında yayınlanacak.</p>
+  </div>
+
+  <div class="card warn"><h3>Saat için teyidinize ihtiyacımız var</h3>
+    <p>İlk formda odayı 9.30–12.30 arası için uygun bildirmiştiniz. Çekimi <b>14.00–15.00</b> arasında yapmamız gerekiyor; bunun için odaya <b>12.00–15.30</b> arasında ihtiyacımız var.</p>
+    <p>Bu saatlerin uygun olup olmadığını ve aşağıdaki hazırlıkları kısa formdan bildirmenizi rica ederiz:</p>
+    <p class="step" style="margin-top:10px"><a class="next" style="margin-left:0" href="https://cihangirsavasmese.github.io/toplanti-formu/?k=OKUL-WPAN">Çekim günü hazırlık formunu aç</a></p>
+  </div>
+
+  <div class="card"><h3>Kimler gelecek?</h3><ul>
+    <li>YEĞİTEK'ten üç kişilik çekim ekibi: yönetmen, kamera ve ışık sorumlusu, ses sorumlusu.</li>
+    <li>Sunumu yapacak akademisyen; 13.45'te okulda olacak.</li>
+    <li>Kamera, mikrofon, ışık ve bilgisayarları biz getiriyoruz. Okulun ekipmanına ve öğrencilerin görev almasına gerek yok.</li>
+  </ul></div>
+
+  <div class="card"><h3>Günün akışı</h3><div class="tbl"><table>
+    <tr><td>12.00</td><td>Ekip okula gelir, ekipmanı stüdyoya taşır.</td></tr>
+    <tr><td>12.15</td><td>Kurulum: masa, kamera, ışık, ses.</td></tr>
+    <tr><td>13.30</td><td>Deneme kaydı.</td></tr>
+    <tr><td>13.45</td><td>Akademisyen gelir. Bu saatten itibaren zil ve anons kapalı, kapıda görevli.</td></tr>
+    <tr><td>14.00</td><td>Çekim başlar; 60 dakika kesintisiz sürer.</td></tr>
+    <tr><td>15.00</td><td>Çekim biter, toplanırız.</td></tr>
+    <tr><td>15.15</td><td>Zil ve anons yeniden açılabilir.</td></tr>
+    <tr><td>15.30</td><td>Odayı bulduğumuz gibi teslim ederiz.</td></tr>
+  </table></div></div>
+
+  <div class="card"><h3>Okuldan rica ettiklerimiz</h3><ul>
+    <li><b>Oda:</b> Radyo stüdyosu 12.00–15.30 arasında bize ayrılsın.</li>
+    <li><b>Masa:</b> Masadaki mikser, monitör, hoparlör ve mikrofon kolları kaldırılsın; mümkün değilse odaya üzeri boş bir masa konsun. Akademisyenin önünde yalnızca bilgisayarı olacak.</li>
+    <li><b>Sessizlik:</b> Zil ve anons 13.45–15.15 arasında kapatılsın. Bu sürede kapıda bir görevli dursun; odaya giriş çıkış olmasın, koridor sessiz kalsın.</li>
+    <li><b>Cihazlar:</b> Odadaki bilgisayarlar, klima ve havalandırma çekim süresince kapalı olsun. Tavan ışıklarını kapatıp kendi ışıklarımızı kullanacağız.</li>
+    <li><b>İnternet:</b> Akademisyen sunum sırasında bir web sitesini gösterecek. Stüdyoda kullanabileceğimiz kablolu ya da kablosuz bir bağlantı varsa bilgilerini paylaşmanızı rica ederiz.</li>
+    <li><b>Giriş:</b> Ekipman taşıyan aracımızın bahçeye girebilmesi ve ekibin girişte karşılanması işimizi çok kolaylaştırır.</li>
+    <li><b>Muhatap:</b> Çekim günü bizi karşılayacak ve gün boyu ulaşabileceğimiz bir kişi.</li>
+  </ul></div>
+
+  <div class="card warn"><h3>En önemli konu: 60 dakika sessizlik</h3>
+    <p>Kayıt 14.00–15.00 arasında hiç durdurulmadan sürecek. Bu sürede çalan bir zil, yapılan bir anons ya da açılan bir kapı kaydı bozar ve o bölümün yeniden çekilmesini gerektirir. Teneffüs bu aralığa denk geliyorsa lütfen formda belirtiniz; planı ona göre yaparız.</p>
+  </div>
+
+  <div class="card"><h3>Çekimden sonra</h3><ul>
+    <li>Masayı ve cihazları bulduğumuz gibi yerine koyarız.</li>
+    <li>Video yayınlandığında linkini sizinle paylaşırız.</li>
+  </ul></div>
+</main>
+<footer class="wrap">Sorularınız için bu sayfayı size ileten kişiye ulaşabilirsiniz.</footer>
+</body>
+</html>

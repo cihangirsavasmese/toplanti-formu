@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Çekim Bilgileri – Akademisyen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: üstte sekmeler, her sekmede beyaza yakın kartlar; zemin kırık beyaz-gri arası. Tek tema (açık). */
+:root{
+  --red:#c3262b; --red-soft:#f8e9e9; --bg:#f1f2f4; --card:#fbfbfc; --ink:#262b33; --muted:#5f6873; --line:#e1e4e8;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:1.6rem 1rem}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(21px,4.4vw,27px);line-height:1.25;margin:.25rem 0 .7rem;font-weight:700;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.facts b{font-weight:600}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a:hover,nav a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+nav a[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
+main{padding-block:1.2rem 2.5rem}
+.panel > h2{font-size:22px;margin:0 0 .2rem;font-weight:700}
+.panel > .sub{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.card h3{font-size:15px;margin:0 0 .4rem;font-weight:700;color:var(--red)}
+.card.warn{background:var(--red-soft);border-color:#ecc9c9}
+.card p{margin:.3rem 0}
+.card ul,.card ol{margin:.2rem 0;padding-left:1.2rem}
+.card li{padding:2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px}
+.grid>.card{margin-bottom:0;min-width:0}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.check{list-style:none;padding:0;margin:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.check input{width:18px;height:18px;margin:4px 0 0;accent-color:var(--red);flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.blank{display:inline-block;min-width:8ch;border-bottom:1px dashed var(--muted)}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.bar div{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+button,.step a{font:600 14px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button:hover,button:focus-visible,.step a:hover,.step a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+.step{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.step a.next{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
+input[type=text]{font:16px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;flex:1;min-width:0}
+input[type=text]:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.nrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.nstat{font-size:14px;color:var(--muted)}
+.nlist{list-style:none;padding:0;margin:4px 0}
+.nlist li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.nsync{font-size:13px;color:var(--muted);margin:6px 0 0}
+.nlist b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card a{color:var(--red);font-weight:600}
+footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">YEĞİTEK · Sayın akademisyenimiz için</div>
+  <h1>Okuldan Öğrendim Yapay Zekâ Turnuvası Bilgilendirme Toplantısı – Çekim Bilgileri</h1>
+  <div class="facts">
+    <span><b>Tarih:</b> 30 Kasım 2026 Pazartesi</span>
+    <span><b>Okulda olmanız gereken saat:</b> 13.45</span>
+    <span><b>Çekim:</b> 14.00–15.00</span>
+    <span><b>Yer:</b> Darıca Deniz Yıldızları MTAL, radyo stüdyosu</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card warn"><h3>Yer ve saat değişti</h3>
+    <p>Formu doldurduğunuzda çekim yeri Kocaeli İl MEM olarak görünüyordu ve 09.30'u seçmiştiniz. Çekim artık <b>Darıca Deniz Yıldızları Mesleki ve Teknik Anadolu Lisesi</b>'nin radyo stüdyosunda, <b>saat 14.00</b>'te yapılacak.</p>
+    <p>13.45'te okulda olmanız sizin için uygun mu? Lütfen bu sayfayı size ileten kişiye teyit ediniz.</p>
+  </div>
+
+  <div class="card"><h3>Yer</h3>
+    <p>Darıca Deniz Yıldızları Mesleki ve Teknik Anadolu Lisesi, Darıca / Kocaeli. Çekim okulun radyo stüdyosunda yapılacak; oda ses yalıtımlı ve penceresiz.</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&query=Dar%C4%B1ca+Deniz+Y%C4%B1ld%C4%B1zlar%C4%B1+Mesleki+ve+Teknik+Anadolu+Lisesi" target="_blank" rel="noopener">Haritada aç</a></p>
+    <p>Okulun giriş kapısı ve otopark bilgisini okuldan aldığımızda size ayrıca ileteceğiz.</p>
+  </div>
+
+  <div class="card"><h3>Günün akışı</h3><div class="tbl"><table>
+    <tr><td>13.45</td><td>Okula varışınız. Yaka mikrofonu takılır, ses seviyesi alınır, MacBook'unuz masaya yerleştirilir.</td></tr>
+    <tr><td>14.00</td><td>Çekim başlar. Sunum baştan sona tek seferde kaydedilir.</td></tr>
+    <tr><td>15.00</td><td>Çekim biter. Ekran kaydı dosyasını MacBook'unuzdan diskimize kopyalarız; yaklaşık 10 dakika sürer.</td></tr>
+  </table></div>
+    <p>Kurulumu siz gelmeden bitirmiş olacağız. Toplam 1,5 saat ayırmanız yeterli.</p>
+  </div>
+
+  <div class="card"><h3>Çekim nasıl olacak?</h3><ul>
+    <li>Canlı yayın değil. Video kurgulanıp 3 Aralık Perşembe günü EBA YouTube kanalında yayınlanacak.</li>
+    <li>Kamera sizi ve sesinizi kaydeder. MacBook'unuzun ekranı aynı anda ayrıca kaydedilir. İkisini kurguda birleştiririz.</li>
+    <li>Odada izleyici yok; yalnızca siz ve üç kişilik çekim ekibi olacak.</li>
+    <li>Kaydı durdurmuyoruz. Takıldığınız yerde durup cümlenin başından devam edebilirsiniz; kurguda düzeltilir.</li>
+    <li>Kamera bilgisayarın hemen arkasında olacak. Ekrana ya da kameraya bakarak konuşmanız yeterli; ekip görüş alanınızın dışında duracak.</li>
+  </ul></div>
+
+  <div class="card"><h3>Sunumu kendi MacBook'unuzdan yapacaksınız</h3>
+    <p>Gelmeden önce aşağıdakileri hazırlamanızı rica ederiz:</p>
+    <ul>
+      <li>Şarj adaptörünüzü yanınızda getirin.</li>
+      <li>Diskte en az 20 GB boş alan olsun; 60 dakikalık ekran kaydı bilgisayarınıza kaydedilecek.</li>
+      <li>Rahatsız Etmeyin modunu açın; e-posta, mesajlaşma ve takvim uygulamalarını kapatın. Ekranda beliren her bildirim kayda girer.</li>
+      <li>Masaüstünde ve tarayıcıda kişisel bilgi görünmesin: açık sekmeler, yer imleri çubuğu, otomatik tamamlanan adresler.</li>
+      <li>Göstereceğiniz sayfaları tarayıcıda sırasıyla sekmelere açın. Giriş gerektiren bir sayfa varsa önceden giriş yapın.</li>
+      <li>Kumandanızın alıcısı USB-A ise adaptörünüzü getirin; biz de yedek adaptör bulunduracağız.</li>
+    </ul>
+    <p>Ekran kaydını biz başlatıp durduracağız. macOS'in kendi ekran kaydı kullanılacak, bilgisayarınıza program kurulmayacak. Kayıt sırasında dahili mikrofon da açık olacak; bu ses yayında kullanılmaz, yalnızca iki kaydı eşlemek içindir.</p>
+  </div>
+
+  <div class="card"><h3>Dosyalarınızı yine de gönderin</h3>
+    <p>Sunumu, PDF dosyalarını ve prompter metnini 27 Kasım Cuma günü Drive ya da WeTransfer linkiyle iletmenizi rica ederiz. Bilgisayarınızda bir sorun çıkarsa kullanmak üzere hepsini yedek bilgisayarımıza yükleyeceğiz.</p>
+  </div>
+
+  <div class="card"><h3>Formda belirttikleriniz</h3><div class="tbl"><table>
+    <tr><td>Kumanda</td><td>Slaytları kendi kumandanızla geçebilirsiniz. Slayt 4'teki üç tıklamalı animasyonu not ettik.</td></tr>
+    <tr><td>Tam ekran anları</td><td>Belirttiğiniz slaytlarda (2, 3, 10, 13, 27, 28, 29, 35, 41, 47–56 ve 61) sizi tam ekran göstereceğiz. Geçişler çekim sırasında değil kurguda yapılacak; sizin bir şey yapmanıza gerek yok.</td></tr>
+    <tr><td>İnternet</td><td>Stüdyodaki bağlantıyı okuldan teyit ediyoruz; yedek olarak telefon üzerinden bağlantı kuracağız. Üç PDF dosyasını ve gezintinin ekran kaydını yedek olarak getirmeniz çok iyi olur.</td></tr>
+    <tr><td>Teleprompter</td><td>Getirip getiremeyeceğimizi teyit edip size bildireceğiz. Olmaması ihtimaline karşı notlarınızı kâğıtta ya da ikinci bir cihazda da bulundurmanızı öneririz.</td></tr>
+    <tr><td>Ayakta sunum</td><td>Stüdyo 5×5 metre ve site gezintisinde bilgisayarı kendiniz kullanacaksınız; bu yüzden oturarak sunmanızı öneriyoruz. Ayakta sunmayı tercih ederseniz lütfen bildirin, düzeni ona göre kurarız.</td></tr>
+  </table></div></div>
+
+  <div class="card"><h3>Kıyafet</h3><ul>
+    <li>İnce çizgili, kareli ya da çok parlak desenli kıyafetler kamerada titreşir. Düz renkler en iyi sonucu verir.</li>
+    <li>Arka plan koyu renkli; siyah ve lacivert yerine daha açık bir ton sizi arka plandan ayırır.</li>
+    <li>Yaka mikrofonu takacağımız için ceket ya da yakalı bir kıyafet işimizi kolaylaştırır.</li>
+  </ul></div>
+
+  <div class="card warn"><h3>Telif</h3><p>Sunumda telifli müzik, video ya da görsel varsa YouTube videoyu engelleyebilir. Emin olmadığınız içerikleri çekimden önce bize bildiriniz.</p></div>
+</main>
+<footer class="wrap">Sorularınız için bu sayfayı size ileten kişiye ulaşabilirsiniz.</footer>
+</body>
+</html>

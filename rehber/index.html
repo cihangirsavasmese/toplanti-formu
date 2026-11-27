@@ -108,7 +108,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
   <p class="sub">Çekim 14.00'te başlıyor. Okul ilk yanıtında odayı 9.30–12.30 için vermişti; öğleden sonrası okuldan teyit bekliyor.</p>
   <div class="card warn"><h3>Teyit bekleniyor</h3><p>Odanın 12.00–15.30 arasında bizde kalması ve zilin 13.45–15.15 arasında kapatılması okula soruldu. Yanıt gelmeden plan kesin değildir.</p></div>
   <div class="card"><h3>Hazırlık, Cuma</h3><div class="tbl"><table>
-    <tr><td>Dosyalar</td><td>Akademisyenin dosyaları Mac'te açılıp kontrol edilir. Ekran kaydı Mac'te 10 dakika denenir.</td></tr>
+    <tr><td>Dosyalar</td><td>Akademisyenin dosyaları yedek Mac'e yüklenip kontrol edilir. Ekran kaydı yedek Mac'te 10 dakika denenir. Akademisyene bilgi sayfası iletilir.</td></tr>
     <tr><td>Okul</td><td>Odanın 12.00–15.30 arasında ayrılması ve masanın boşaltılması okuldan istenir.</td></tr>
     <tr><td>Çantalar</td><td>Bataryalar şarj edilir, kartlar formatlanır, çantalar hazırlanır.</td></tr>
   </table></div></div>
@@ -116,7 +116,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
     <tr><td>12.00</td><td>Okula varış. Zilin ve anonsun kapatılacağı okulla teyit edilir.</td></tr>
     <tr><td>12.15</td><td>Kurulum: masa, kamera, ışık, ses, Mac.</td></tr>
     <tr><td>13.30</td><td>Ekipten biriyle 5 dakikalık deneme kaydı; kamera ve ekran kaydı izlenir.</td></tr>
-    <tr><td>13.45</td><td>Akademisyen gelir, mikrofon takılır, ses seviyesi alınır.</td></tr>
+    <tr><td>13.45</td><td>Akademisyen gelir, mikrofon takılır, ses seviyesi alınır. MacBook'u masaya kurulur, ekran kaydı 1 dakika denenir.</td></tr>
     <tr><td>14.00</td><td>Çekim, tek seferde 60 dakika.</td></tr>
     <tr><td>15.00</td><td>Oda sesi, yedekleme başlar, toplanma.</td></tr>
     <tr><td>15.30</td><td>Oda teslim edilir.</td></tr>
@@ -132,12 +132,12 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
 
 <section class="panel" id="p-ekip" hidden>
   <h2>Ekip</h2>
-  <p class="sub">YEĞİTEK'ten üç kişi gidiyor. Akademisyen bilgisayarı kendisi kullanacak.</p>
+  <p class="sub">YEĞİTEK'ten üç kişi gidiyor. Akademisyen sunumu kendi MacBook'undan yapacak.</p>
   <div class="card"><div class="tbl"><table>
     <tr><th>Görev</th><th>Kişi</th><th>Sorumluluk</th></tr>
     <tr><td>Yönetmen</td><td><span class="blank">&nbsp;</span></td><td>Akış, akademisyenle iletişim, kayıtların başlatılıp doğrulanması, çekim notu</td></tr>
     <tr><td>Kamera ve ışık</td><td><span class="blank">&nbsp;</span></td><td>Kadraj, odak, pozlama, ışık, kamera kaydının takibi</td></tr>
-    <tr><td>Ses</td><td><span class="blank">&nbsp;</span></td><td>Mikrofonlar, kulaklıkla dinleme, Mac ekran kaydı, ses notu</td></tr>
+    <tr><td>Ses</td><td><span class="blank">&nbsp;</span></td><td>Mikrofonlar, kulaklıkla dinleme, akademisyenin MacBook'unda ekran kaydı, ses notu</td></tr>
   </table></div></div>
   <div class="card"><h3>Okul tarafı</h3><ul>
     <li>Muhatabımız okulun Radyo-Televizyon alan şefi; çekim günü de ona ulaşacağız.</li>
@@ -167,12 +167,13 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
       <li><label><input type="checkbox" id="s5"><span>Kulaklık</span></label></li>
     </ul></div>
     <div class="card"><h3>Bilgisayar</h3><ul class="check">
-      <li><label><input type="checkbox" id="b1"><span>Sunum Mac'i ve şarj adaptörü</span></label></li>
-      <li><label><input type="checkbox" id="b2"><span>Mac'te en az 50 GB boş alan</span></label></li>
-      <li><label><input type="checkbox" id="b3"><span>Akademisyenin dosyaları Mac'te, açılıp denendi</span></label></li>
-      <li><label><input type="checkbox" id="b4"><span>Yedek laptop, dosyalar yüklü</span></label></li>
+      <li><label><input type="checkbox" id="b1"><span>Yedek Mac ve şarj adaptörü</span></label></li>
+      <li><label><input type="checkbox" id="b2"><span>Yedek Mac'te en az 50 GB boş alan</span></label></li>
+      <li><label><input type="checkbox" id="b3"><span>Akademisyenin dosyaları yedek Mac'te, açılıp denendi</span></label></li>
+      <li><label><input type="checkbox" id="b4"><span>USB-C çoklu adaptör (kumanda alıcısı ve Ethernet için)</span></label></li>
       <li><label><input type="checkbox" id="b5"><span>Harici SSD ve kablosu</span></label></li>
       <li><label><input type="checkbox" id="b6"><span>SD kart okuyucu</span></label></li>
+      <li><label><input type="checkbox" id="b7"><span>Ethernet kablosu; yedek internet için telefon</span></label></li>
     </ul></div>
     <div class="card"><h3>Işık ve diğer</h3><ul class="check">
       <li><label><input type="checkbox" id="i1"><span>2 LED panel ve standları</span></label></li>
@@ -186,11 +187,11 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
 
 <section class="panel" id="p-kurulum" hidden>
   <h2>Kurulum</h2>
-  <p class="sub">İki ayrı kayıt var: kamera akademisyeni ve sesini, Mac kendi ekranını kaydeder. Aralarında kablo yok.</p>
+  <p class="sub">İki ayrı kayıt var: kamera akademisyeni ve sesini, akademisyenin MacBook'u kendi ekranını kaydeder. Aralarında kablo yok.</p>
   <div class="card warn"><h3>İki şart</h3><p>Kamera da Mac'in ekran kaydı da kayıtta olacak. İkisi de gözle doğrulanmadan çekime başlanmaz.</p></div>
   <div class="card"><h3>Oda</h3><ul>
     <li>Radyo stüdyosu: duvarlar ses süngeriyle kaplı, pencere yok, tek kapı koridora açılıyor.</li>
-    <li>Masadaki mikser, monitör, hoparlör ve mikrofon kolları kaldırılır ya da masa boş bir masayla değiştirilir. Masada sadece Mac kalır.</li>
+    <li>Masadaki mikser, monitör, hoparlör ve mikrofon kolları kaldırılır ya da masa boş bir masayla değiştirilir. Masada sadece akademisyenin MacBook'u kalır.</li>
     <li>Tavandaki ışık panelleri kapatılır; sadece bizim ışıklarımız yanar.</li>
     <li>Masa altındaki bilgisayar kasaları ve varsa klima kapatılır.</li>
     <li>Arka plan koyu sünger duvar; logo, yazı ya da pano kadraja girmesin.</li>
@@ -214,12 +215,15 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
       <li>Tepeler −12 dB civarında</li>
       <li>Ses sorumlusu çekim boyunca kameradan kulaklıkla dinler</li>
     </ul></div>
-    <div class="card"><h3>Mac ve ekran kaydı</h3><ul>
-      <li>Rahatsız Etmeyin açık, uyku kapalı, şarj takılı</li>
-      <li>Masaüstü temiz, sayfalar sekmede açık</li>
+    <div class="card"><h3>Akademisyenin MacBook'u</h3><ul>
+      <li>Bilgisayar akademisyenin; ayarlara onunla birlikte, izin alarak dokunun</li>
+      <li>Rahatsız Etmeyin açık, uyku kapalı, şarj takılı; e-posta ve mesaj uygulamaları kapalı</li>
+      <li>Diskte en az 20 GB boş alan olduğunu kontrol edin</li>
+      <li>Masaüstü temiz, sayfalar sekmede açık; internet bağlantısı denenmiş</li>
       <li>Ekran kaydı QuickTime ile (⇧⌘5): tüm ekran, mikrofon olarak dahili mikrofon seçili</li>
       <li>Dahili mikrofonun sesi yayında kullanılmaz; kurguda kamera kaydıyla eşlemek içindir</li>
       <li>Kayıt çekimden hemen önce başlar, menü çubuğundaki durdur simgesiyle doğrulanır</li>
+      <li>Ekran kaydı çalışmazsa sunum yedek Mac'e alınır</li>
     </ul></div>
     <div class="card"><h3>Işık</h3><ul>
       <li>Ana ışık 45° önde, dolgu karşı tarafta daha düşük güçte</li>
@@ -228,6 +232,12 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
       <li>Oda küçük: ışıklar yakın duracak, gözlük yansımasını kontrol edin</li>
     </ul></div>
   </div>
+  <div class="card"><h3>Akademisyenin istekleri</h3><div class="tbl"><table>
+    <tr><td>Kumanda</td><td>Slaytları kendi kumandasıyla geçecek. Alıcı için adaptör hazır olsun. Slayt 4'te üç tıklamalı animasyon var.</td></tr>
+    <tr><td>İnternet</td><td>Slayt 37'den sonra tarayıcıda siteyi gezecek ve üç PDF açacak. Okulun bağlantısı ve telefon yedeği çekimden önce denenir.</td></tr>
+    <tr><td>Teleprompter</td><td>İstedi; götürülüp götürülmeyeceği henüz kesinleşmedi.</td></tr>
+    <tr><td>Duruş</td><td>Ayakta sunmak istedi; oda küçük olduğu için oturarak sunması önerildi, yanıtı bekleniyor.</td></tr>
+  </table></div></div>
   <div class="card"><h3>Deneme kaydı</h3><ul>
     <li>Ekipten biri masaya oturur, 5 dakika konuşur ve slayt değiştirir.</li>
     <li>Kamera kaydı kulaklıkla, ekran kaydı Mac'te açılıp izlenir.</li>
@@ -313,15 +323,17 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
   <p class="sub">Okuldan ayrılmadan yedek, sonra kurgu ve yayın.</p>
   <div class="card"><h3>Okulda</h3><ul>
     <li>30 saniye oda sesi kaydedin.</li>
-    <li>Tüm kayıtları SSD'ye kopyalayın: iki kamera kartı ve Mac'teki ekran kaydı dosyası.</li>
+    <li>Akademisyen ayrılmadan ekran kaydı dosyasını MacBook'undan SSD'ye kopyalayın.</li>
+    <li>İki kamera kartını da SSD'ye kopyalayın.</li>
     <li>Kopyaların açıldığını kontrol etmeden okuldan ayrılmayın.</li>
-    <li>Kartları ve Mac'teki dosyayı Perşembe yayını bitene kadar silmeyin.</li>
+    <li>Kartları Perşembe yayını bitene kadar silmeyin; akademisyenden de ekran kaydı dosyasını silmemesini rica edin.</li>
     <li>Yönetmen ve ses notlarını birlikte okuyun, fotoğrafını çekip kurguyu yapacak kişiye iletin.</li>
     <li>Masayı ve cihazları okulun bıraktığı gibi yerine koyun, odayı 15.30'da teslim edin.</li>
   </ul></div>
   <div class="card"><h3>Kurgu</h3><ul>
     <li>Kamera kaydı ile ekran kaydı el çırpma sesinden eşlenir.</li>
-    <li>Temel görünüm: sunum büyük, akademisyen köşede. Yönetmen notuna göre yer yer tam ekran akademisyen ya da tam ekran sunum.</li>
+    <li>Temel görünüm: sunum büyük, akademisyen köşede.</li>
+    <li>Akademisyenin istediği tam ekran anları: slayt 2, 3, 10, 13, 27, 28, 29, 35, 41, 61 ve soru-cevap bölümü (47–56; önce slayt, sonra cevap tam ekran). Diğer geçişler yönetmen notuna göre.</li>
     <li>Baş ve son kesilir, takılmalar yönetmen notuna göre ayıklanır.</li>
     <li>Ses kameradan alınır; sorunlu yerlerde ses notundaki temiz kanal kullanılır.</li>
     <li>Başta akademisyenin adı ve unvanı, köşede MEB logosu. TEGM'in gönderdiği görseller ve kapanış bilgisi eklenir.</li>
