@@ -108,15 +108,15 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
   <p class="sub">Çekim 14.00'te başlıyor. Okul ilk yanıtında odayı 9.30–12.30 için vermişti; öğleden sonrası okuldan teyit bekliyor.</p>
   <div class="card warn"><h3>Teyit bekleniyor</h3><p>Odanın 12.00–15.30 arasında bizde kalması ve zilin 13.45–15.15 arasında kapatılması okula soruldu. Yanıt gelmeden plan kesin değildir.</p></div>
   <div class="card"><h3>Hazırlık, Cuma</h3><div class="tbl"><table>
-    <tr><td>Dosyalar</td><td>Akademisyenin dosyaları yedek Mac'e yüklenip kontrol edilir. Ekran kaydı yedek Mac'te 10 dakika denenir. Akademisyene bilgi sayfası iletilir.</td></tr>
+    <tr><td>Dosyalar</td><td>Akademisyene bilgi sayfası iletilir; dosyaları kurgu için alınır. Çekime bilgisayar götürmüyoruz.</td></tr>
     <tr><td>Okul</td><td>Odanın 12.00–15.30 arasında ayrılması ve masanın boşaltılması okuldan istenir.</td></tr>
     <tr><td>Çantalar</td><td>Bataryalar şarj edilir, kartlar formatlanır, çantalar hazırlanır.</td></tr>
   </table></div></div>
   <div class="card"><h3>Çekim günü, Pazartesi</h3><div class="tbl"><table>
     <tr><td>12.00</td><td>Okula varış. Zilin ve anonsun kapatılacağı okulla teyit edilir.</td></tr>
-    <tr><td>12.15</td><td>Kurulum: masa, kamera, ışık, ses, Mac.</td></tr>
-    <tr><td>13.30</td><td>Ekipten biriyle 5 dakikalık deneme kaydı; kamera ve ekran kaydı izlenir.</td></tr>
-    <tr><td>13.45</td><td>Akademisyen gelir, mikrofon takılır, ses seviyesi alınır. MacBook'u masaya kurulur, ekran kaydı 1 dakika denenir.</td></tr>
+    <tr><td>12.15</td><td>Kurulum: masa, kamera, ışık, ses.</td></tr>
+    <tr><td>13.30</td><td>Ekipten biriyle 5 dakikalık kamera deneme kaydı; görüntü ve ses kontrol edilir.</td></tr>
+    <tr><td>13.45</td><td>Akademisyen gelir, mikrofon takılır, ses seviyesi alınır. MacBook'u masaya kurulur; ekran kaydı 1 dakika denenip izlenir.</td></tr>
     <tr><td>14.00</td><td>Çekim, tek seferde 60 dakika.</td></tr>
     <tr><td>15.00</td><td>Oda sesi, yedekleme başlar, toplanma.</td></tr>
     <tr><td>15.30</td><td>Oda teslim edilir.</td></tr>
@@ -149,7 +149,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
 
 <section class="panel" id="p-ekipman" hidden>
   <h2>Ekipman</h2>
-  <p class="sub">Her şeyi biz götürüyoruz. Çanta hazırlarken ve toplarken işaretleyin. İşaretler sadece bu cihazda saklanır.</p>
+  <p class="sub">Bilgisayar götürmüyoruz; sunum akademisyenin MacBook'undan. Çanta hazırlarken ve toplarken işaretleyin. İşaretler sadece bu cihazda saklanır.</p>
   <div class="bar"><span id="pc">0 / 0</span><div><i id="pb"></i></div><button id="reset" type="button">Sıfırla</button></div>
   <div class="grid">
     <div class="card"><h3>Kamera</h3><ul class="check">
@@ -166,13 +166,9 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
       <li><label><input type="checkbox" id="s4"><span>XLR kablo</span></label></li>
       <li><label><input type="checkbox" id="s5"><span>Kulaklık</span></label></li>
     </ul></div>
-    <div class="card"><h3>Bilgisayar</h3><ul class="check">
-      <li><label><input type="checkbox" id="b1"><span>Yedek Mac ve şarj adaptörü</span></label></li>
-      <li><label><input type="checkbox" id="b2"><span>Yedek Mac'te en az 50 GB boş alan</span></label></li>
-      <li><label><input type="checkbox" id="b3"><span>Akademisyenin dosyaları yedek Mac'te, açılıp denendi</span></label></li>
+    <div class="card"><h3>Bilgisayar için</h3><ul class="check">
       <li><label><input type="checkbox" id="b4"><span>USB-C çoklu adaptör (kumanda alıcısı ve Ethernet için)</span></label></li>
-      <li><label><input type="checkbox" id="b5"><span>Harici SSD ve kablosu</span></label></li>
-      <li><label><input type="checkbox" id="b6"><span>SD kart okuyucu</span></label></li>
+      <li><label><input type="checkbox" id="b5"><span>Harici SSD ve USB-C kablosu (Mac'te okunur biçimde: exFAT ya da APFS)</span></label></li>
       <li><label><input type="checkbox" id="b7"><span>Ethernet kablosu; yedek internet için telefon</span></label></li>
     </ul></div>
     <div class="card"><h3>Işık ve diğer</h3><ul class="check">
@@ -223,7 +219,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
       <li>Ekran kaydı QuickTime ile (⇧⌘5): tüm ekran, mikrofon olarak dahili mikrofon seçili</li>
       <li>Dahili mikrofonun sesi yayında kullanılmaz; kurguda kamera kaydıyla eşlemek içindir</li>
       <li>Kayıt çekimden hemen önce başlar, menü çubuğundaki durdur simgesiyle doğrulanır</li>
-      <li>Ekran kaydı çalışmazsa sunum yedek Mac'e alınır</li>
+      <li>Yedek bilgisayar yok: ekran kaydı çalışmazsa çekim yine yapılır, slaytlar kurguda akademisyenin dosyalarından eklenir</li>
     </ul></div>
     <div class="card"><h3>Işık</h3><ul>
       <li>Ana ışık 45° önde, dolgu karşı tarafta daha düşük güçte</li>
@@ -240,8 +236,8 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
   </table></div></div>
   <div class="card"><h3>Deneme kaydı</h3><ul>
     <li>Ekipten biri masaya oturur, 5 dakika konuşur ve slayt değiştirir.</li>
-    <li>Kamera kaydı kulaklıkla, ekran kaydı Mac'te açılıp izlenir.</li>
-    <li>Bakılacaklar: ses temiz mi, görüntü net mi, ekran kaydında imleç ve slaytlar görünüyor mu.</li>
+    <li>Kamera kaydı kamerada kulaklıkla izlenir: ses temiz mi, görüntü net mi.</li>
+    <li>Ekran kaydı akademisyen gelince MacBook'unda 1 dakika denenir: imleç ve slaytlar görünüyor mu, dosya açılıyor mu.</li>
   </ul></div>
 </section>
 
@@ -324,8 +320,8 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
   <div class="card"><h3>Okulda</h3><ul>
     <li>30 saniye oda sesi kaydedin.</li>
     <li>Akademisyen ayrılmadan ekran kaydı dosyasını MacBook'undan SSD'ye kopyalayın.</li>
-    <li>İki kamera kartını da SSD'ye kopyalayın.</li>
-    <li>Kopyaların açıldığını kontrol etmeden okuldan ayrılmayın.</li>
+    <li>Kamera kartları okulda kopyalanmaz. İki kart iki ayrı kişide taşınır ve ofiste SSD'ye aktarılır.</li>
+    <li>Ekran kaydının SSD'deki kopyasını akademisyenin MacBook'unda açıp kontrol etmeden okuldan ayrılmayın. Kamerada da kaydın son dakikasını oynatın.</li>
     <li>Kartları Perşembe yayını bitene kadar silmeyin; akademisyenden de ekran kaydı dosyasını silmemesini rica edin.</li>
     <li>Yönetmen ve ses notlarını birlikte okuyun, fotoğrafını çekip kurguyu yapacak kişiye iletin.</li>
     <li>Masayı ve cihazları okulun bıraktığı gibi yerine koyun, odayı 15.30'da teslim edin.</li>
