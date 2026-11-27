@@ -5,23 +5,364 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Bilgilendirme Toplantısı – Ön Bilgi Formu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf8f8;color:#1f2630;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{text-align:center;padding:24px}
-  a{color:#cf171d;font-weight:600}
+:root{
+  color-scheme:light;
+  --bg:#faf8f8; --card:#ffffff; --ink:#1f2630; --muted:#60697b; --line:#ece6e7;
+  --field:#ffffff; --red:#cf171d; --red-hi:#e22229; --red-lo:#bf0f16; --accent:#cf171d; --accent-ink:#ffffff;
+  --accent-soft:#fdeeee; --ring:rgba(207,23,29,.16);
+  --warn-soft:#fff8e6; --warn-line:#f1d999; --ok-soft:#e8f6ee; --ok-line:#a7d9bb; --err:#b3261e;
+  --shadow:0 1px 2px rgba(16,32,56,.05),0 6px 20px rgba(16,32,56,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);
+  background:radial-gradient(90% 420px at 50% 0,#ffe9e9 0,rgba(255,233,233,0) 100%) no-repeat,var(--bg);
+  font:16px/1.6 "Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:32px 16px 140px}
+
+/* Başlık alanı */
+#app > header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:30px 28px 24px;margin:0 0 20px;
+  background:linear-gradient(135deg,var(--red-hi),var(--red-lo));box-shadow:0 14px 32px rgba(207,23,29,.25)}
+#app > header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+  border:28px solid rgba(255,255,255,.09)}
+#app > header .eyebrow{color:rgba(255,255,255,.85)}
+#app > header h1{color:#fff}
+#app > header .lead{color:rgba(255,255,255,.9)}
+#app > header .meta li{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+#app > header .meta li b{color:rgba(255,255,255,.78);font-weight:500}
+#app > header .meta{margin-bottom:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(25px,4.8vw,34px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px;font-weight:800}
+.lead{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.meta li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13.5px}
+.meta li b{font-weight:600}
+
+.note{background:#f6f7f9;border:1px solid #e3e6eb;border-radius:14px;padding:14px 18px;margin:0 0 16px;font-size:15px}
+.note.warn{background:var(--warn-soft);border-color:var(--warn-line)}
+.note.ok{background:var(--ok-soft);border-color:var(--ok-line)}
+.note h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.note p{margin:0}
+.note ul{margin:6px 0 0;padding-left:20px}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 10px;margin:0 0 18px;box-shadow:var(--shadow)}
+section h2{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+section h2::before{content:"";width:4px;height:20px;border-radius:4px;background:linear-gradient(var(--red-hi),var(--red-lo))}
+.sec-desc{color:var(--muted);font-size:14px;margin:4px 0 4px}
+.q{padding:18px 0}
+.q + .q{border-top:1px dashed var(--line)}
+.q-label{display:flex;gap:10px;font-weight:600;margin:0 0 6px;align-items:baseline}
+.q-num{flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:8px;
+  background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;transform:translateY(-1px)}
+.q-hint{display:block;color:var(--muted);font-size:14px;margin:0 0 10px 36px}
+section .q > input,section .q > textarea,section .q > .opts{margin-left:36px;width:calc(100% - 36px)}
+input[type=text],input[type=date],input[type=time],input[type=tel],input[type=email],textarea{
+  width:100%;font:inherit;color:inherit;background:var(--field);
+  border:1px solid #e1dcdd;border-radius:12px;padding:11px 13px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid #e1dcdd;
+  border-radius:12px;background:var(--field);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.opt:hover{border-color:#efa3a5}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt input{margin:4px 0 0;accent-color:var(--accent);flex:none;width:17px;height:17px}
+.opt .t{display:block;font-weight:500}
+.opt .d{display:block;color:var(--muted);font-size:14px}
+.opt.other{flex-wrap:wrap}
+.opt.other input[type=text]{flex:1 1 200px;margin-top:6px;padding:8px 11px}
+
+.gate{max-width:460px;margin:14vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:34px 30px;box-shadow:0 20px 50px rgba(207,23,29,.10);border-top:5px solid var(--red)}
+.gate h1{font-size:26px}
+.gate form{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.gate input{flex:1 1 180px;text-transform:uppercase;letter-spacing:.14em;font-weight:600;text-align:center}
+.err{color:var(--err);font-size:14px;margin:10px 0 0;min-height:1.4em}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);border-top:1px solid var(--line);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(16,32,56,.06)}
+.bar-in{max-width:780px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.prog{flex:1 1 180px;font-size:13.5px;color:var(--muted);font-weight:500}
+.track{height:6px;background:#f1e4e5;border-radius:99px;margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--red-hi),var(--red-lo));transition:width .25s}
+button{font:inherit;font-size:15px;font-weight:500;border-radius:10px;padding:10px 16px;cursor:pointer;
+  border:1px solid #e1dcdd;background:#fff;color:var(--ink);transition:background .15s,border-color .15s,transform .05s}
+button:hover{border-color:#efa3a5}
+button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(135deg,var(--red-hi),var(--red-lo));border-color:var(--red-lo);color:#fff;font-weight:700;box-shadow:0 8px 18px rgba(207,23,29,.24)}
+button.primary:hover{filter:brightness(1.06)}
+button[disabled]{opacity:.6;cursor:wait}
+button:focus-visible{outline:none;box-shadow:0 0 0 4px var(--ring)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;
+  box-shadow:0 8px 24px rgba(31,38,48,.3)}
+.toast.on{opacity:1}
+.preview{background:var(--warn-soft);border-bottom:1px solid var(--warn-line);padding:8px 16px;font-size:14px}
+.preview .in{max-width:780px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.preview button{font-size:13px;padding:4px 10px}
+footer{color:var(--muted);font-size:13px;margin-top:24px;text-align:center}
+@media (max-width:520px){
+  #app > header{padding:24px 20px 20px;border-radius:16px}
+  section{padding:20px 16px 6px;border-radius:16px}
+  .q-hint{margin-left:0}
+  section .q > input,section .q > textarea,section .q > .opts{margin-left:0;width:100%}
+}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
-<main>
-  <p>Form açılıyor…</p>
-  <p><a id="go" href="https://script.google.com/macros/s/AKfycbzKaCBlNecK0NWSEcN9Upm8wRlWEQkTOOtq2nTuZZEQCi5-4jHIsCsxg1Kfk3sKkWGQuw/exec">Açılmazsa buraya tıklayın</a></p>
-</main>
+
+<div class="wrap">
+  <div class="gate" id="gate">
+    <div class="eyebrow">EBA YouTube · 2 Aralık 2026</div>
+    <h1>Ön bilgi formu</h1>
+    <p class="lead" style="margin:0">Size iletilen erişim kodunu girin. Kod yalnızca size ait soruları açar.</p>
+    <form id="gate-form">
+      <input type="text" id="gate-code" autocomplete="off" aria-label="Erişim kodu" placeholder="Erişim kodu">
+      <button class="primary" type="submit" id="gate-btn">Devam</button>
+    </form>
+    <p class="err" id="gate-err" role="alert"></p>
+  </div>
+  <div id="app" hidden></div>
+</div>
+<div class="bar" id="bar" hidden><div class="bar-in">
+  <div class="prog"><span id="progtxt">0 / 0 soru yanıtlandı</span><div class="track"><div class="fill" id="fill"></div></div></div>
+  <button type="button" id="btn-clear">Temizle</button>
+  <button type="button" class="primary" id="btn-send">Gönder</button>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-  var base = "https://script.google.com/macros/s/AKfycbzKaCBlNecK0NWSEcN9Upm8wRlWEQkTOOtq2nTuZZEQCi5-4jHIsCsxg1Kfk3sKkWGQuw/exec";
-  var k = (new URLSearchParams(location.search).get("k") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20);
-  var url = k ? base + "?k=" + encodeURIComponent(k) : base;
-  document.getElementById("go").href = url;
-  location.replace(url);
+const EXEC = 'https://script.google.com/macros/s/AKfycbzKaCBlNecK0NWSEcN9Upm8wRlWEQkTOOtq2nTuZZEQCi5-4jHIsCsxg1Kfk3sKkWGQuw/exec';
+const INIT_CODE = new URLSearchParams(location.search).get('k') || '';
+const API = {
+  getSpec: async c => { const r = await fetch(EXEC + '?spec=' + encodeURIComponent(c)); const j = await r.json(); return j && j.ok ? j.spec : null; },
+  submit: async (c, a) => {
+    const r = await fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: c, answers: a }) });
+    const j = await r.json(); if (!j || !j.ok) throw new Error((j && j.error) || 'Gönderilemedi'); return j;
+  },
+};
+</script>
+<script>
+let SPEC = null, CODE = '', KEY = '', state = {}, allQs = [], sentAt = null;
+
+function el(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    if (k === 'text') n.textContent = attrs[k];
+    else if (k === 'cls') n.className = attrs[k];
+    else n.setAttribute(k, attrs[k]);
+  }
+  (kids || []).forEach(c => { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return n;
+}
+const optV = o => typeof o === 'string' ? o : o.v;
+const optD = o => typeof o === 'string' ? '' : (o.d || '');
+const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20);
+
+function load() { try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; } }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} progress(); }
+
+function answered(q) {
+  const v = state[q.id];
+  if (v == null) return false;
+  if (typeof v === 'string') return v.trim() !== '';
+  if (Array.isArray(v.v)) return v.v.length > 0;
+  return !!v.v;
+}
+function progress() {
+  const n = allQs.filter(answered).length;
+  document.getElementById('progtxt').textContent = n + ' / ' + allQs.length + ' soru yanıtlandı';
+  document.getElementById('fill').style.width = (allQs.length ? (100 * n / allQs.length) : 0) + '%';
+}
+
+function renderChoice(q, multi) {
+  const box = el('div', { cls: 'opts', role: multi ? 'group' : 'radiogroup' });
+  const cur = state[q.id] || { v: multi ? [] : '', o: '' };
+  const name = 'q_' + q.id;
+  const opts = q.options.slice();
+  if (q.other) opts.push('__other__');
+  opts.forEach((o, i) => {
+    const isOther = o === '__other__';
+    const val = isOther ? 'Diğer' : optV(o);
+    const inp = el('input', { type: multi ? 'checkbox' : 'radio', name, value: val, id: name + '_' + i });
+    inp.checked = multi ? (cur.v || []).includes(val) : cur.v === val;
+    const txt = el('span', {}, [el('span', { cls: 't', text: isOther ? 'Diğer:' : val }),
+      optD(o) ? el('span', { cls: 'd', text: optD(o) }) : null]);
+    const lab = el('label', { cls: 'opt' + (isOther ? ' other' : ''), for: name + '_' + i }, [inp, txt]);
+    if (isOther) {
+      const otherInp = el('input', { type: 'text', placeholder: 'Belirtiniz', 'aria-label': q.label + ' (diğer)' });
+      otherInp.value = cur.o || '';
+      otherInp.addEventListener('input', () => {
+        const s = state[q.id] || { v: multi ? [] : '', o: '' };
+        s.o = otherInp.value;
+        if (otherInp.value && !inp.checked) {
+          inp.checked = true;
+          if (multi) { if (!s.v.includes(val)) s.v.push(val); } else s.v = val;
+        }
+        state[q.id] = s; persist();
+      });
+      lab.appendChild(otherInp);
+    }
+    inp.addEventListener('change', () => {
+      const s = state[q.id] || { v: multi ? [] : '', o: '' };
+      if (multi) s.v = Array.from(box.querySelectorAll('input[type=checkbox]:checked')).map(x => x.value);
+      else s.v = val;
+      state[q.id] = s; persist();
+    });
+    box.appendChild(lab);
+  });
+  return box;
+}
+
+function renderInput(q) {
+  if (q.type === 'radio') return renderChoice(q, false);
+  if (q.type === 'checkbox') return renderChoice(q, true);
+  const inp = q.type === 'textarea'
+    ? el('textarea', { id: 'q_' + q.id })
+    : el('input', { type: q.type || 'text', id: 'q_' + q.id });
+  if (q.placeholder) inp.setAttribute('placeholder', q.placeholder);
+  inp.value = typeof state[q.id] === 'string' ? state[q.id] : '';
+  inp.addEventListener('input', () => { state[q.id] = inp.value; persist(); });
+  return inp;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  allQs = [];
+  SPEC.sections.forEach(s => s.questions.forEach(q => allQs.push(q)));
+  const head = el('header', {}, [
+    el('div', { cls: 'eyebrow', text: SPEC.eyebrow }),
+    el('h1', { text: SPEC.title }),
+    el('p', { cls: 'lead', text: SPEC.lead }),
+  ]);
+  const meta = el('ul', { cls: 'meta' });
+  SPEC.meta.forEach(m => meta.appendChild(el('li', {}, [el('b', { text: m[0] + ': ' }), m[1]])));
+  head.appendChild(meta);
+  app.appendChild(head);
+  const sent = el('div', { cls: 'note ok', id: 'sent-note' });
+  sent.hidden = true;
+  app.appendChild(sent);
+  (SPEC.notes || []).forEach(nt => {
+    const box = el('div', { cls: 'note' + (nt.kind === 'warn' ? ' warn' : '') }, [el('h3', { text: nt.title })]);
+    if (nt.text) box.appendChild(el('p', { text: nt.text }));
+    if (nt.items) box.appendChild(el('ul', {}, nt.items.map(t => el('li', { text: t }))));
+    app.appendChild(box);
+  });
+
+  let num = 0;
+  SPEC.sections.forEach(s => {
+    const sec = el('section', {}, [el('h2', { text: s.title }), s.desc ? el('p', { cls: 'sec-desc', text: s.desc }) : null]);
+    s.questions.forEach(q => {
+      num++;
+      const isChoice = q.type === 'radio' || q.type === 'checkbox';
+      const label = el(isChoice ? 'div' : 'label', { cls: 'q-label' }, [el('span', { cls: 'q-num', text: num + '.' }), q.label]);
+      if (!isChoice) label.setAttribute('for', 'q_' + q.id);
+      const hint = q.hint ? el('span', { cls: 'q-hint', text: q.hint }) : null;
+      sec.appendChild(el('div', { cls: 'q' }, [label, hint, renderInput(q)]));
+    });
+    app.appendChild(sec);
+  });
+  app.appendChild(el('div', { cls: 'note' }, [
+    el('h3', { text: 'Gönderim' }),
+    el('p', { text: SPEC.sendText }),
+  ]));
+  app.appendChild(el('footer', { text: SPEC.footer }));
+  progress();
+  showSent();
+}
+
+function showSent() {
+  let at = sentAt;
+  if (!at) try { at = localStorage.getItem(KEY + ':sent'); } catch (e) {}
+  const n = document.getElementById('sent-note');
+  const b = document.getElementById('btn-send');
+  if (at && n) {
+    n.innerHTML = '';
+    n.appendChild(el('h3', { text: 'Yanıtlarınız iletildi (' + at + ')' }));
+    n.appendChild(el('p', { text: 'Teşekkür ederiz. Değişiklik yaparsanız yeniden gönderebilirsiniz; en son gönderim esas alınır.' }));
+    n.hidden = false;
+    b.textContent = 'Güncellemeyi gönder';
+  } else if (n) { n.hidden = true; b.textContent = 'Gönder'; }
+}
+
+function fmt(q) {
+  const v = state[q.id];
+  if (v == null) return '';
+  if (typeof v === 'string') return v.trim();
+  const parts = Array.isArray(v.v) ? v.v.slice() : (v.v ? [v.v] : []);
+  return parts.map(p => p === 'Diğer' && v.o ? 'Diğer: ' + v.o : p).join('; ');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 3000);
+}
+
+async function openCode(raw) {
+  const code = normCode(raw);
+  const err = document.getElementById('gate-err');
+  const btn = document.getElementById('gate-btn');
+  err.textContent = '';
+  if (!code) { err.textContent = 'Lütfen erişim kodunu girin.'; return; }
+  btn.disabled = true; btn.textContent = 'Açılıyor…';
+  try {
+    const spec = await API.getSpec(code);
+    if (!spec) { err.textContent = 'Bu kod geçerli değil. Lütfen size iletilen kodu kontrol edin.'; return; }
+    SPEC = spec; CODE = code; KEY = 'muhatap-form-' + spec.id; sentAt = null;
+    load();
+    document.getElementById('gate').hidden = true;
+    document.getElementById('app').hidden = false;
+    document.getElementById('bar').hidden = false;
+    document.title = spec.title;
+    render();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    err.textContent = 'Bağlantı kurulamadı. Lütfen sayfayı yenileyip tekrar deneyin.';
+  } finally { btn.disabled = false; btn.textContent = 'Devam'; }
+}
+
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault(); openCode(document.getElementById('gate-code').value);
+});
+
+document.getElementById('btn-send').addEventListener('click', async () => {
+  const filled = allQs.filter(answered).length;
+  if (!filled) { toast('Henüz hiçbir soruyu yanıtlamadınız.'); return; }
+  if (filled < allQs.length && !confirm((allQs.length - filled) + ' soru boş. Yine de gönderilsin mi? Daha sonra güncelleyebilirsiniz.')) return;
+  const answers = {};
+  allQs.forEach(q => { answers[q.id] = fmt(q); });
+  const b = document.getElementById('btn-send');
+  b.disabled = true; const old = b.textContent; b.textContent = 'Gönderiliyor…';
+  try {
+    const res = await API.submit(CODE, answers);
+    sentAt = res.at;
+    try { localStorage.setItem(KEY + ':sent', res.at); } catch (e) {}
+    showSent();
+    toast('Yanıtlarınız iletildi. Teşekkür ederiz.');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) {
+    b.textContent = old;
+    toast('Gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.');
+  } finally { b.disabled = false; }
+});
+
+document.getElementById('btn-clear').addEventListener('click', () => {
+  if (!confirm('Formdaki tüm yanıtlar silinsin mi? (Daha önce gönderdikleriniz silinmez.)')) return;
+  state = {}; persist(); render();
+});
+
+if (typeof INIT_CODE === 'string' && INIT_CODE) {
+  document.getElementById('gate-code').value = INIT_CODE;
+  openCode(INIT_CODE);
+}
 </script>
 </body>
 </html>
