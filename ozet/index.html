@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Proje Özeti</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: üstte sekmeler, her sekmede beyaza yakın kartlar; zemin kırık beyaz-gri arası. Tek tema (açık). */
+:root{
+  --red:#c3262b; --red-soft:#f8e9e9; --bg:#f1f2f4; --card:#fbfbfc; --ink:#262b33; --muted:#5f6873; --line:#e1e4e8;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:1.6rem 1rem}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(21px,4.4vw,27px);line-height:1.25;margin:.25rem 0 .7rem;font-weight:700;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.facts b{font-weight:600}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a:hover,nav a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+nav a[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
+main{padding-block:1.2rem 2.5rem}
+.panel > h2{font-size:22px;margin:0 0 .2rem;font-weight:700}
+.panel > .sub{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.card h3{font-size:15px;margin:0 0 .4rem;font-weight:700;color:var(--red)}
+.card.warn{background:var(--red-soft);border-color:#ecc9c9}
+.card p{margin:.3rem 0}
+.card ul,.card ol{margin:.2rem 0;padding-left:1.2rem}
+.card li{padding:2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px}
+.grid>.card{margin-bottom:0;min-width:0}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.check{list-style:none;padding:0;margin:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.check input{width:18px;height:18px;margin:4px 0 0;accent-color:var(--red);flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.blank{display:inline-block;min-width:8ch;border-bottom:1px dashed var(--muted)}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.bar div{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+button,.step a{font:600 14px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button:hover,button:focus-visible,.step a:hover,.step a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+.step{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.step a.next{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
+input[type=text]{font:16px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;flex:1;min-width:0}
+input[type=text]:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.nrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.nstat{font-size:14px;color:var(--muted)}
+.nlist{list-style:none;padding:0;margin:4px 0}
+.nlist li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.nsync{font-size:13px;color:var(--muted);margin:6px 0 0}
+.nlist b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card a{color:var(--red);font-weight:600}
+footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">YEĞİTEK · Proje özeti</div>
+  <h1>Okuldan Öğrendim Yapay Zekâ Turnuvası Bilgilendirme Toplantısı</h1>
+  <div class="facts">
+    <span><b>Çekim:</b> 30 Kasım Pazartesi 14.00, Darıca Deniz Yıldızları MTAL</span>
+    <span><b>Onay:</b> 1 Aralık Salı 17.00</span>
+    <span><b>Yayın:</b> 3 Aralık Perşembe 12.30, EBA YouTube</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>Kısaca</h2>
+  <div class="card">
+    <p>TEGM'e bağlı yaklaşık 20 bin öğretmene Okuldan Öğrendim Yapay Zekâ Turnuvası'nı anlatan bir bilgilendirme toplantısı. Toplantıyı bir akademisyen sunuyor; YEĞİTEK çekip kurguluyor, video EBA YouTube kanalında İlk Gösterim olarak yayınlanıyor.</p>
+    <p>Canlı yayın değil, izleyici ve soru-cevap yok. Yaklaşık 60 dakikalık sunum tek seferde çekiliyor; akademisyenin kamerası ve MacBook'unun ekran kaydı kurguda birleştiriliyor.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Linkler</h2>
+  <div class="card"><div class="tbl"><table>
+    <tr><td>Çekim rehberi (ekip için)</td><td><a href="https://cihangirsavasmese.github.io/toplanti-formu/rehber/" target="_blank" rel="noopener">Aç</a></td></tr>
+    <tr><td>Akademisyen bilgi sayfası</td><td><a href="https://cihangirsavasmese.github.io/toplanti-formu/bilgi/akademisyen/" target="_blank" rel="noopener">Aç</a></td></tr>
+    <tr><td>Okul bilgi sayfası</td><td><a href="https://cihangirsavasmese.github.io/toplanti-formu/bilgi/okul/" target="_blank" rel="noopener">Aç</a></td></tr>
+    <tr><td>TEGM görselleri ve logolar</td><td><a href="https://bulut.meb.gov.tr/2dwa2kwg" target="_blank" rel="noopener">bulut.meb.gov.tr/2dwa2kwg</a></td></tr>
+    <tr><td>Turnuva başvuru</td><td><a href="https://meb.ai/UUqOEJd" target="_blank" rel="noopener">meb.ai/UUqOEJd</a></td></tr>
+    <tr><td>Turnuva sayfası</td><td><a href="https://okuldanogrendim.com.tr/tr/turnuva" target="_blank" rel="noopener">okuldanogrendim.com.tr/tr/turnuva</a></td></tr>
+    <tr><td>Çekim yeri</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Dar%C4%B1ca+Deniz+Y%C4%B1ld%C4%B1zlar%C4%B1+Mesleki+ve+Teknik+Anadolu+Lisesi" target="_blank" rel="noopener">Haritada aç</a></td></tr>
+  </table></div></div>
+</section>
+
+<section>
+  <h2>Kim kimdir?</h2>
+  <div class="grid">
+    <div class="card"><h3>TEGM</h3><p><b>Özge Karaca</b>. Kurgulanmış videoyu onaylayacak kişi.</p></div>
+    <div class="card"><h3>Akademisyen</h3><p><b>Doç. Dr. Serkan Özel</b>. Boğaziçi Üniversitesi Matematik ve Fen Bilimleri Eğitimi Bölümü, Okuldan Öğrendim Yapay Zekâ Eğitim Programı Akademik Koordinatörü.</p></div>
+    <div class="card"><h3>Okul</h3><p><b>Fatih Uçar</b>, Radyo Televizyon Alan Şefi: <a href="tel:+905456010755">0545 601 07 55</a>.</p><p>Ulaşılamazsa <b>Eren Kılınç</b>: <a href="tel:+905365677502">0536 567 75 02</a>.</p></div>
+    <div class="card"><h3>Çekim</h3><p>YEĞİTEK'ten üç kişilik ekip; kamera, ses ve ışık ekipmanı kendilerinin.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Takvim</h2>
+  <div class="card"><h3>Çekim günü, 30 Kasım Pazartesi</h3><div class="tbl"><table>
+    <tr><td>12.00</td><td>Ekip okula varır.</td></tr>
+    <tr><td>12.15</td><td>Kurulum: masa, kamera, ışık, ses.</td></tr>
+    <tr><td>13.45</td><td>Akademisyen gelir; mikrofon ve MacBook hazırlanır, deneme kaydı alınır.</td></tr>
+    <tr><td>14.00</td><td>Çekim, tek seferde yaklaşık 60 dakika.</td></tr>
+    <tr><td>15.00</td><td>Kayıtların kopyalanması, toplanma.</td></tr>
+    <tr><td>16.00</td><td>Oda teslim edilir.</td></tr>
+  </table></div></div>
+  <div class="card"><h3>Onay ve yayın</h3><div class="tbl"><table>
+    <tr><td>1 Aralık Salı 12.00</td><td>Onay kopyası Google Drive linkiyle TEGM'e gönderilir.</td></tr>
+    <tr><td>1 Aralık Salı 17.00</td><td>TEGM onayı; video yüklenir, İlk Gösterim planlanır.</td></tr>
+    <tr><td>3 Aralık Perşembe 12.30</td><td>Video EBA YouTube kanalında yayınlanır.</td></tr>
+  </table></div></div>
+</section>
+
+<section>
+  <h2>Yayın bilgileri (TEGM)</h2>
+  <div class="card"><div class="tbl"><table>
+    <tr><td>Yayın saati</td><td>3 Aralık 12.30</td></tr>
+    <tr><td>Görünürlük</td><td>Herkese açık</td></tr>
+    <tr><td>Logo</td><td>MEB</td></tr>
+    <tr><td>Görseller, jenerik, video sonu bilgisi</td><td><a href="https://bulut.meb.gov.tr/2dwa2kwg" target="_blank" rel="noopener">bulut.meb.gov.tr/2dwa2kwg</a></td></tr>
+    <tr><td>Onaylayacak kişi</td><td>Özge Karaca</td></tr>
+    <tr><td>Onay için iletim</td><td>Google Drive linki</td></tr>
+  </table></div></div>
+  <div class="card"><h3>YouTube açıklaması</h3>
+    <p>Okuldan Öğrendim Yapay Zekâ Turnuvası başvuruları başladı! 🤖</p>
+    <p>5, 6, 7 veya 8. sınıftaysan öğretmeninle birlikte takımını kur, günlük yaşamda karşılaştığın bir soruna yapay zekâ desteğiyle çözüm geliştir!</p>
+    <p>🗓 İlk aşama için son başvuru tarihi 31 Aralık 2026</p>
+    <p>🔗 https://meb.ai/UUqOEJd<br>🔗 https://okuldanogrendim.com.tr/tr/turnuva</p>
+  </div>
+</section>
+
+<section>
+  <h2>Sunum</h2>
+  <div class="card">
+    <p>Akademisyen kendi MacBook'undan PowerPoint, PDF ve web tarayıcısıyla sunuyor. Sunum 63 slayt, konuşma yaklaşık 50–55 dakika. Ekran QuickTime ile tam ekran, mikrofon açık kaydediliyor.</p>
+  </div>
+  <div class="card"><h3>Bölümler</h3><div class="tbl"><table>
+    <tr><td>Slayt 1–5</td><td>Açılış: bir öğrencinin sorusu ve tanışma (3 dk)</td></tr>
+    <tr><td>Slayt 6–10</td><td>Okuldan Öğrendim nedir? (4 dk)</td></tr>
+    <tr><td>Slayt 11–22</td><td>Yapay zekâ ne yapar? Yaygın düşünceler (10 dk)</td></tr>
+    <tr><td>Slayt 23–29</td><td>Bilişsel çaba ve bilişsel borç (8 dk)</td></tr>
+    <tr><td>Slayt 30–35</td><td>Önce problem, sonra yapay zekâ (5 dk)</td></tr>
+    <tr><td>Slayt 36–37</td><td>Siteyi tanıyalım: tarayıcı ve PDF dosyaları (8 dk)</td></tr>
+    <tr><td>Slayt 38–46</td><td>Nereden başlamalı? (5 dk)</td></tr>
+    <tr><td>Slayt 47–56</td><td>Öğretmenlerden en sık gelen sorular (4 dk)</td></tr>
+    <tr><td>Slayt 57–63</td><td>Dersten projeye ve kapanış (4 dk)</td></tr>
+  </table></div></div>
+  <div class="card"><h3>Site gezintisi (slayt 37'den sonra)</h3><ol>
+    <li>okuldanogrendim.com.tr/tr (ana sayfa)</li>
+    <li>okuldanogrendim.com.tr/tr/yapay-zeka-egitim-programi</li>
+    <li>okuldanogrendim.com.tr/tr/egitim-icerikleri (filtreler)</li>
+    <li>okuldanogrendim.com.tr/tr/egitim-icerikleri/bilissel-kart-oyunu</li>
+    <li>PDF: Öğretmen Rehberi, Ders Sunumu ve Öğrenci Kaynakları'ndan bir dosya</li>
+    <li>Modül sayfasına dönüş, Tümünü İndir düğmesi</li>
+    <li>PowerPoint'e dönüş, slayt 38'den sona kadar</li>
+  </ol></div>
+  <div class="card"><h3>Kurguda tam ekran akademisyen</h3>
+    <p>Slayt 2, 3, 10, 13, 27, 28, 29, 35, 41, 47–56 (her soruda önce slayt, sonra cevap) ve 61. Diğer slaytlarda sunum ekranda, akademisyen köşede küçük görüntüde.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Çekim yeri</h2>
+  <div class="card"><h3>Darıca Deniz Yıldızları MTAL, radyo stüdyosu</h3><ul>
+    <li>Yaklaşık 5×5 m, zemin kat, pencere yok; teneffüs sesi içeri gelmiyor.</li>
+    <li>Oda 12.00–16.00 arası ayrıldı. Zil ve anons 13.45–15.15 arası kapatılıyor, kapıda görevli duruyor.</li>
+    <li>Masadaki cihazlar kaldırılamadığı için odaya boş bir masa konuyor.</li>
+    <li>Odada tek priz var, internet yok.</li>
+    <li>Araç bahçeye girebiliyor, giriş için isim listesi gerekmiyor.</li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Dar%C4%B1ca+Deniz+Y%C4%B1ld%C4%B1zlar%C4%B1+Mesleki+ve+Teknik+Anadolu+Lisesi" target="_blank" rel="noopener">Haritada aç</a></li>
+  </ul></div>
+  <div class="card"><h3>Neden Darıca?</h3>
+    <p>İki okul stüdyo önerdi. Kartepe Yıldız Entegre Ticaret MTAL'in haber stüdyosunda karartılamayan bir pencere var, koridor sesi belirgin duyuluyor ve ses yalıtımı yok. Darıca'nın radyo stüdyosu sessiz ve penceresiz. Okulların kendi ekipmanı 60 dakikalık kesintisiz kayda uygun olmadığından çekimi YEĞİTEK ekibi kendi ekipmanıyla yapıyor.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Formlardan notlar</h2>
+  <div class="card warn"><ul>
+    <li>Stüdyoda internet yok; site gezintisi için akademisyenin MacBook'u telefondan internet paylaşımıyla bağlanmalı.</li>
+    <li>TEGM logo olarak yalnızca MEB'i belirtti; bulut klasöründeki afişlerde başka kurumların logoları da var.</li>
+    <li>Akademisyen dosyaları "Drive / WeTransfer linkiyle" göndereceğini belirtti; formda link yer almıyor.</li>
+  </ul></div>
+</section>
+
+</main>
+</body>
+</html>
